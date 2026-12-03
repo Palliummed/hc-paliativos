@@ -1,0 +1,1112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>HC Cuidados Paliativos · Form. 058</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--pri:#6b4fa0;--pri2:#9f8cc6;--pri3:#efeaf8;--ink:#1f1d2b;--mut:#6b6880;--line:#dcd8e6;--ok:#2e7d4f;--warn:#b26a00;--bad:#b3261e;--bg:#f7f6fa}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:15px}
+button,input,select,textarea{font:inherit}
+header.top{background:var(--pri);color:#fff;display:flex;align-items:center;gap:16px;padding:10px 20px;position:sticky;top:0;z-index:5}
+header.top b{font-size:16px}
+header.top nav{display:flex;gap:4px;flex:1}
+header.top nav button{background:transparent;border:0;color:#e9e3f7;padding:8px 12px;border-radius:6px;cursor:pointer}
+header.top nav button.on,header.top nav button:hover{background:rgba(255,255,255,.16);color:#fff}
+.demo-tag{background:#ffd54f;color:#3a2c00;font-size:12px;font-weight:600;padding:3px 8px;border-radius:4px}
+main{max-width:1150px;margin:0 auto;padding:20px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px;margin-bottom:16px}
+h1{font-size:22px;margin:0 0 14px} h2{font-size:17px;margin:0 0 12px} h3{font-size:15px;margin:14px 0 8px}
+.row{display:flex;gap:12px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+label{display:block;font-size:12.5px;color:var(--mut);margin-bottom:4px;font-weight:500}
+input,select,textarea{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--pri2);border-color:var(--pri2)}
+.btn{background:var(--pri);color:#fff;border:0;border-radius:6px;padding:8px 14px;cursor:pointer;font-weight:500;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)} .btn.sec{background:#fff;color:var(--pri);border:1px solid var(--pri2)}
+.btn.wa{background:#1f9d55}.btn.sm{padding:5px 10px;font-size:13px}.btn:disabled{opacity:.45;cursor:not-allowed}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--mut);font-weight:600}
+tr.click{cursor:pointer}tr.click:hover{background:var(--pri3)}
+.tabs{display:flex;gap:2px;border-bottom:2px solid var(--line);margin-bottom:16px;flex-wrap:wrap}
+.tabs button{background:none;border:0;padding:9px 14px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent;margin-bottom:-2px}
+.tabs button.on{color:var(--pri);border-bottom-color:var(--pri);font-weight:600}
+.sec-h{background:var(--pri2);color:#fff;font-weight:600;font-size:13px;padding:6px 10px;border-radius:5px;margin:18px 0 10px}
+.pill{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;background:var(--pri3);color:var(--pri)}
+.pill.ok{background:#e3f3ea;color:var(--ok)}.pill.warn{background:#fff3e0;color:var(--warn)}.pill.bad{background:#fde8e7;color:var(--bad)}
+.muted{color:var(--mut);font-size:13px}.right{text-align:right}
+.chk{display:inline-flex;align-items:center;gap:6px;margin-right:14px;font-size:14px;color:var(--ink)}
+.chk input{width:auto}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:10px 18px;border-radius:8px;z-index:50}
+.score{font-size:20px;font-weight:700;color:var(--pri)}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.login{max-width:420px;width:100%}
+.esas-cell{text-align:center;font-weight:600;border-radius:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flex{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.space{justify-content:space-between}
+.notice{background:#fff8e1;border:1px solid #ffe08a;padding:10px 12px;border-radius:8px;font-size:13.5px}
+#print{display:none}
+#print.open{display:block;position:fixed;inset:0;z-index:40;background:#e9e7ef;overflow:auto;padding:70px 12px 30px}
+#print.open .pf{background:#fff;max-width:820px;margin:0 auto 16px;padding:24px;box-shadow:0 2px 10px rgba(0,0,0,.12);font-size:12px}
+#print.open .pf table{border-collapse:collapse;width:100%}#print.open .pf td,#print.open .pf th{border:1px solid #666;padding:4px 6px;vertical-align:top}
+#print.open .pf th{background:#e6e0f2}#print.open .pf th.ph{background:#9f8cc6;color:#fff}#print.open .ph{background:#9f8cc6;color:#fff;font-weight:700;padding:4px 7px;margin-top:6px}
+#print.open .txt{white-space:pre-wrap;border:1px solid #666;border-top:0;padding:5px 7px;min-height:28px}
+#print.open .hdr,#print.open .foot{display:flex;justify-content:space-between;gap:10px;font-size:11px}
+.pbar{position:fixed;top:0;left:0;right:0;z-index:41;background:var(--pri);color:#fff;display:flex;gap:10px;align-items:center;padding:10px 16px}
+.pbar b{flex:1}
+.modal{position:fixed;inset:0;background:rgba(20,16,35,.45);z-index:60;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{max-width:440px;width:100%;margin:0}
+.modal .card.big{max-width:780px;max-height:92vh;overflow:auto;padding:0}
+.mhead{position:sticky;top:0;background:var(--pri);color:#fff;padding:12px 16px;display:flex;align-items:center;gap:10px;z-index:2}.mhead b{flex:1}
+.mbody{padding:16px}.mfoot{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.ac{position:relative}.ac-list{position:absolute;left:0;right:0;top:100%;z-index:30;background:#fff;border:1px solid var(--pri2);border-radius:6px;box-shadow:0 6px 18px rgba(0,0,0,.12);max-height:300px;overflow:auto}
+.ac-list div{padding:8px 10px;cursor:pointer;border-bottom:1px solid #f0edf6;font-size:14px}.ac-list div:hover,.ac-list div.on{background:var(--pri3)}
+.ac-list b{color:var(--pri);margin-right:6px}.ac-list small{color:var(--mut);display:block}
+.esc-btns{display:flex;flex-wrap:wrap;gap:8px}.esc-btns .btn{min-height:44px}
+.leyenda{font-size:13px;color:var(--mut);background:#faf9fc;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin-bottom:12px}
+.qrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,240px);gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+@media (max-width:600px){.qrow{grid-template-columns:1fr}}
+@media (max-width:700px){.grid2{grid-template-columns:1fr}header.top{flex-wrap:wrap}}
+/* ---------- IMPRESIÓN (réplica del formulario) ---------- */
+@media print{
+  body{background:#fff;font-size:10.5px}
+  #app,.toast,.pbar,.modal{display:none!important}
+  #print.open{position:static;padding:0;background:#fff;overflow:visible}
+  #print.open .pf{box-shadow:none;max-width:none;padding:0;margin:0}
+  #print{display:block}
+  @page{size:A4;margin:10mm}
+  .pf{page-break-after:always}
+  .pf:last-child{page-break-after:auto}
+  .pf table{border-collapse:collapse;width:100%}
+  .pf td,.pf th{border:1px solid #444;padding:3px 5px;font-size:10px;vertical-align:top}
+  .pf th{background:#e6e0f2;color:#222;font-weight:600}
+  .ph{background:#9f8cc6!important;color:#fff!important;font-weight:700;padding:3px 6px;font-size:10.5px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pf .txt{min-height:30px;white-space:pre-wrap;border:1px solid #444;border-top:0;padding:4px 6px}
+  .pf .foot{display:flex;justify-content:space-between;font-size:9px;margin-top:4px}
+  .pf .hdr{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:6px}
+  .pf .x{font-weight:700}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="print"></div>
+<script>
+/* =====================================================================
+   CONFIGURACIÓN — pega aquí los datos de tu proyecto Supabase
+   (Supabase > Project Settings > API). La "anon key" es pública por
+   diseño; la seguridad la dan el inicio de sesión y las reglas RLS.
+   ===================================================================== */
+let SUPABASE_URL = "https://clbtfmnqpgswnfippswk.supabase.co";
+let SUPABASE_ANON_KEY = "sb_publishable_F7PPlccwhX2sRShW0-CapQ_FA-FR3v9";
+try{const c=JSON.parse(localStorage.getItem('hc_conexion')||'null');if(c&&!SUPABASE_URL){SUPABASE_URL=c.url;SUPABASE_ANON_KEY=c.key;}}catch(e){}
+const VERSION_CONSENTIMIENTO = "v1-2026";
+const MINUTOS_INACTIVIDAD = 15;
+
+/* ===================== Utilidades ===================== */
+const $ = s => document.querySelector(s);
+const h = v => (v===null||v===undefined?'':String(v)).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const hoy = () => new Date().toISOString().slice(0,10);
+const fmtF = d => d ? new Date(d.length===10? d+'T12:00:00': d).toLocaleDateString('es-EC',{day:'2-digit',month:'2-digit',year:'numeric'}) : '';
+const fmtH = d => d ? new Date(d).toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'}) : '';
+const edad = fn => { if(!fn) return ''; const b=new Date(fn+'T12:00:00'),n=new Date(); let a=n.getFullYear()-b.getFullYear(); if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate())) a--; return a; };
+const uid = () => (crypto.randomUUID ? crypto.randomUUID() : 'id'+Math.random().toString(36).slice(2));
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(()=>t.remove(),2800)}
+function formData(root){const o={};root.querySelectorAll('[name]').forEach(el=>{if(el.type==='checkbox')o[el.name]=el.checked;else if(el.type==='radio'){if(el.checked)o[el.name]=el.value;else if(!(el.name in o))o[el.name]='';}else o[el.name]=el.value;});return o}
+function waNumero(n){let d=(n||'').replace(/\D/g,'');if(d.startsWith('00'))d=d.slice(2);if(d.length===10&&d.startsWith('0'))d='593'+d.slice(1);else if(d.length===9&&d.startsWith('9'))d='593'+d;return d}
+
+/* ===================== Capa de datos ===================== */
+let sb=null, DEMO=false, USER=null, PERFIL=null;
+const MEM = {profesionales:[],pacientes:[],historias_058:[],esas:[],escalas:[],evoluciones:[],citas:[],consentimientos:[],solicitudes:[],recetas:[],auditoria:[]};
+const API = {
+  async list(t,eq={},order='created_at',asc=false){
+    if(DEMO){let r=MEM[t].filter(x=>Object.entries(eq).every(([k,v])=>x[k]===v));return r.sort((a,b)=>(a[order]>b[order]?1:-1)*(asc?1:-1));}
+    let q=sb.from(t).select('*').match(eq).order(order,{ascending:asc});const {data,error}=await q;if(error)throw error;return data;
+  },
+  async get(t,id){
+    if(DEMO)return MEM[t].find(x=>x.id===id)||null;
+    const {data,error}=await sb.from(t).select('*').eq('id',id).maybeSingle();if(error)throw error;return data;
+  },
+  async insert(t,row){
+    if(DEMO){const r={id:uid(),profesional_id:USER.id,created_at:new Date().toISOString(),...row};MEM[t].push(r);audit(t,r.id,'INSERT',null,r);return r;}
+    const {data,error}=await sb.from(t).insert(row).select().single();if(error)throw error;return data;
+  },
+  async update(t,id,patch){
+    if(DEMO){const r=MEM[t].find(x=>x.id===id);if(t==='historias_058'&&r.firmada)throw new Error('La historia clínica está firmada y no puede modificarse.');const antes={...r};Object.assign(r,patch,{updated_at:new Date().toISOString()});if(patch.firmada&&!antes.firmada)r.firmada_at=new Date().toISOString();audit(t,id,'UPDATE',antes,r);return r;}
+    const {data,error}=await sb.from(t).update(patch).eq('id',id).select().single();if(error)throw error;return data;
+  },
+  async upsertPerfil(p){
+    if(DEMO){Object.assign(PERFIL,p);return PERFIL;}
+    const {data,error}=await sb.from('profesionales').upsert({id:USER.id,...p}).select().single();if(error)throw error;return data;
+  }
+};
+function audit(t,id,acc,antes,desp){MEM.auditoria.push({id:MEM.auditoria.length+1,fecha:new Date().toISOString(),usuario:USER.id,tabla:t,registro_id:id,accion:acc,antes,despues:desp})}
+async function safe(fn){try{return await fn()}catch(e){console.error(e);toast('Error: '+(e.message||e));}}
+
+/* ===================== Catálogos del Form. 058 ===================== */
+const PARENTESCOS=['Hijo/a','Cónyuge','Padre/madre','Nieto','Yerno/nuera','Otro pariente','Otro no pariente','No tiene'];
+const ESAS_SINT=[['dolor','Dolor'],['cansancio','Cansancio'],['nausea','Náusea'],['depresion','Depresión'],['ansiedad','Ansiedad'],['somnolencia','Somnolencia'],['hiporexia','Hiporexia'],['disnea','Disnea'],['sueno','Dificultad para dormir'],['estrenimiento','Estreñimiento']];
+const LUGAR_FALLEC=['Domicilio','Establecimiento Especializado de CP','Servicio de CP','Hospital','Asilo','Clínica Privada'];
+const KPS=[[100,'Normal, no quejas o evidencia de enfermedad'],[90,'Actividad normal, signos o síntomas menores de enfermedad'],[80,'Actividad normal con esfuerzo, algunos signos o síntomas de enfermedad'],[70,'Cuida de sí mismo, incapaz de actividades normales o trabajo normal'],[60,'Requiere ayuda ocasional, pero es capaz de muchas actividades'],[50,'Requiere considerable asistencia médica y cuidado frecuente'],[40,'Incapaz, requiere cuidado especial y asistencia'],[30,'Severamente incapacitado, hospitalización indicada aunque la muerte no sea inminente'],[20,'Muy enfermo. Necesita hospitalización y tratamiento de soporte'],[10,'Moribundo, proceso final, que progresa rápidamente'],[0,'Muerto']];
+const PPS=[[100,'Plena · Normal · No evidencia · Total · Ingesta normal · Plena'],[90,'Plena · Normal · Alguna · Total · Normal · Plena'],[80,'Plena · Normal con esfuerzo · Alguna · Total · Normal o reducida · Plena'],[70,'Reducida · Incapaz de trabajar · Alguna · Total · Normal o reducida · Plena'],[60,'Reducida · Incapaz de tareas simples · Significativa · Ayuda ocasional · Normal o reducida · Plena, somnolencia o confusión'],[50,'Más sentado o en cama · Incapaz cualquier tarea · Enfermedad extensa · Necesita ayuda · Normal o reducida · Plena/somnolencia/confusión'],[40,'Más en cama · Necesita ayuda · Enfermedad extensa · Mucha asistencia · Normal o reducida · Plena/somnolencia/confusión'],[30,'Encamado · Requiere ayuda · Enfermedad extensa · Cuidado total · Reducida · Plena/somnolencia/confusión'],[20,'Encamado · Requiere ayuda · Enfermedad extensa · Cuidado total · Mínima, sorbos · Plena/somnolencia/confusión'],[10,'Encamado · Requiere ayuda · Enfermedad extensa · Cuidado total · Cuidados boca · Somnoliento o en coma'],[0,'Muerto']];
+const BARTHEL=[['comer','Comer',[[10,'Independiente'],[5,'Necesita ayuda'],[0,'Dependiente']]],['lavarse','Lavarse',[[5,'Independiente'],[0,'Dependiente']]],['arreglarse','Arreglarse',[[5,'Independiente'],[0,'Dependiente']]],['vestirse','Vestirse',[[10,'Independiente'],[5,'Necesita ayuda'],[0,'Dependiente']]],['miccion','Micción',[[10,'Continente'],[5,'Accidente ocasional'],[0,'Incontinente']]],['deposicion','Deposición',[[10,'Continente'],[5,'Accidente ocasional'],[0,'Incontinente']]],['wc','Ir al WC',[[10,'Independiente'],[5,'Necesita ayuda'],[0,'Dependiente']]],['traslado','Trasladarse sillón/cama',[[15,'Independiente'],[10,'Mínima ayuda'],[5,'Gran ayuda'],[0,'Dependiente']]],['deambulacion','Deambulación',[[15,'Independiente'],[10,'Necesita ayuda'],[5,'Independiente en silla de ruedas'],[0,'Dependiente']]],['gradas','Subir y bajar gradas',[[10,'Independiente'],[5,'Necesita ayuda'],[0,'Dependiente']]]];
+const PFEIFFER=['¿Qué fecha es hoy? (día, mes, año)','¿Qué día de la semana es hoy?','¿Dónde estamos ahora?','¿Cuál es su número de teléfono? (o su dirección si no tiene teléfono)','¿Cuántos años tiene?','¿En qué fecha nació usted? (día, mes, año)','¿Cómo se llama el presidente actual?','¿Quién era el presidente anterior?','¿Cuáles son los dos apellidos de su madre?','Si a 20 le restamos 3 quedan…? Y si le quitamos 3…'];
+const GIJON=[['familiar','Situación familiar',['Vive con pareja y/o familia sin conflicto','Vive con pareja de similar edad','Vive con pareja y/o familia y/u otros, pero no pueden o no quieren atenderlo','Vive solo, hijos y/o familiares próximos que no cubren todas las necesidades','Vive solo, familia lejana, desatendido, sin familia']],['relaciones','Relaciones y contactos sociales',['Mantiene relaciones sociales fuera del domicilio','Sólo se relaciona con familia/vecinos/otros, sale de casa','Sólo se relaciona con familia, sale de casa','No sale de su domicilio, recibe familia o visitas (> 1 por semana)','No sale del domicilio, ni recibe visitas (< 1 por semana)']],['apoyos','Apoyos red social',['No necesita ningún apoyo','Recibe apoyo de la familia y/o vecinos','Recibe apoyo social formal suficiente (centro de día, trabajador/a familiar, residencia, etc.)','Tiene soporte social pero es insuficiente','No tiene ningún soporte social y lo necesita']]];
+const ZARIT=['¿Piensa que su familiar le pide más ayuda de la que realmente necesita?','¿Piensa que debido al tiempo que dedica a su familiar no tiene suficiente tiempo para usted?','¿Se siente agobiado por intentar compatibilizar el cuidado de su familiar con otras responsabilidades (trabajo, familia)?','¿Siente vergüenza por la conducta de su familiar?','¿Se siente enfadado cuando está cerca de su familiar?','¿Piensa que el cuidar de su familiar afecta negativamente la relación que usted tiene con otros miembros de su familia?','¿Tiene miedo por el futuro de su familiar?','¿Piensa que su familiar depende de usted?','¿Se siente tenso cuando está cerca de su familiar?','¿Piensa que su salud ha empeorado debido a tener que cuidar de su familiar?','¿Piensa que no tiene tanta intimidad como le gustaría debido a tener que cuidar de su familiar?','¿Piensa que su actividad social se ha visto afectada negativamente por tener que cuidar de su familiar?','¿Se siente incómodo por distanciarse de sus amistades debido a tener que cuidar de su familiar?','¿Piensa que su familiar le considera a usted la única persona que le puede cuidar?','¿Piensa que no tiene suficientes ingresos económicos para los gastos de cuidar a su familiar, además de sus otros gastos?','¿Piensa que no será capaz de cuidar a su familiar por mucho más tiempo?','¿Siente que ha perdido el control de su vida desde que comenzó la enfermedad de su familiar?','¿Desearía poder dejar el cuidado de su familiar a otra persona?','¿Se siente indeciso sobre qué hacer con su familiar?','¿Piensa que debería hacer más por su familiar?','¿Piensa que podría cuidar mejor a su familiar?','De forma general, ¿con qué frecuencia cree usted que cuidar a su familiar constituye una carga?'];
+const ZARIT_OP=['Nunca','Rara vez','Algunas veces','Bastantes veces','Casi siempre'];
+const ESC_NOMBRE={KPS_PPS:'KPS y PPS',BARTHEL:'Barthel',PFEIFFER:'Pfeiffer',DME:'DME',GIJON:'Gijón',ZARIT:'Zarit',NEC_ESPIRITUAL:'Nec. Espiritual'};
+const ESTADOS_CITA=['Programada','Recordatorio enviado','Confirmada','Reprogramar','Atendida','No asistió','Cancelada'];
+
+/* ===================== Arranque ===================== */
+function start(){
+  if(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase){
+    sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+    sb.auth.getSession().then(({data})=>{ if(data.session){USER=data.session.user;afterLogin();} else viewLogin(); });
+  } else { viewSetup(); if(SUPABASE_URL&&!window.supabase) toast('No se pudo cargar la librería de Supabase: revise su conexión a internet.'); }
+}
+function viewSetup(){
+  $('#app').innerHTML=`<div class="center"><div class="card login">
+  <h1>HC Cuidados Paliativos</h1>
+  <p class="muted">Formulario MSP-DNEAIS/HCU-form. 058 · Escalas · Citas por WhatsApp</p>
+  <div class="notice">Conecta la app a tu base de datos de Supabase (gratis). Los datos están en <b>Supabase → Project Settings → API</b>. Solo se pide una vez en cada equipo.</div>
+  <p></p><label>Project URL</label><input id="cfgUrl" placeholder="https://xxxx.supabase.co" autocomplete="off">
+  <p></p><label>anon public key</label><input id="cfgKey" placeholder="eyJhbGciOi…" autocomplete="off">
+  <p></p><button class="btn" style="width:100%" onclick="guardarConexion()">Conectar</button>
+  <p class="muted">Nunca pegues aquí la clave <b>service_role</b>.</p>
+  <hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+  <button class="btn sec" style="width:100%" onclick="startDemo()">Probar en modo demo (datos ficticios)</button>
+  <p class="muted" style="margin-top:12px">En el modo demo nada se guarda: al cerrar la pestaña los datos desaparecen. No ingreses datos reales de pacientes en el modo demo.</p>
+  </div></div>`;
+}
+function guardarConexion(){const url=$('#cfgUrl').value.trim().replace(/\/$/,''),key=$('#cfgKey').value.trim();
+  if(!/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(url))return toast('La URL debe tener la forma https://xxxx.supabase.co');
+  if(key.length<40||!key.startsWith('eyJ')&&!key.startsWith('sb_publishable_'))return toast('Revise la anon public key');
+  try{const pl=JSON.parse(atob(key.split('.')[1]||''));if(pl.role==='service_role')return toast('Esa es la clave service_role: use la anon public key');}catch(e){}
+  try{localStorage.setItem('hc_conexion',JSON.stringify({url,key}));}catch(e){}SUPABASE_URL=url;SUPABASE_ANON_KEY=key;start();}
+function olvidarConexion(){try{localStorage.removeItem('hc_conexion');}catch(e){}location.reload();}
+function viewLogin(msg=''){
+  $('#app').innerHTML=`<div class="center"><div class="card login">
+  <h1>Iniciar sesión</h1><p class="muted">Acceso exclusivo para profesionales de salud autorizados.</p>
+  ${msg?`<div class="notice">${h(msg)}</div><p></p>`:''}
+  <label>Correo</label><input id="em" type="email" autocomplete="username">
+  <p></p><label>Contraseña (mínimo 10 caracteres)</label><input id="pw" type="password" autocomplete="current-password">
+  <p></p><div class="flex"><button class="btn" onclick="doLogin()">Entrar</button><button class="btn sec" onclick="doSignup()">Crear cuenta</button><button class="btn sec" onclick="doReset()">Olvidé mi contraseña</button></div>
+  <p class="muted" style="margin-top:14px">Conectado a ${h(SUPABASE_URL)} · <a href="#" onclick="olvidarConexion();return false">cambiar conexión</a></p>
+  </div></div>`;
+}
+async function doLogin(){const {data,error}=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});if(error)return toast(error.message);USER=data.user;afterLogin();}
+async function doSignup(){const pw=$('#pw').value;if(pw.length<10)return toast('Use una contraseña de al menos 10 caracteres');const {error}=await sb.auth.signUp({email:$('#em').value,password:pw});if(error)return toast(error.message);viewLogin('Revise su correo para confirmar la cuenta y luego inicie sesión.');}
+async function doReset(){const {error}=await sb.auth.resetPasswordForEmail($('#em').value,{redirectTo:location.href});if(error)return toast(error.message);toast('Se envió un enlace de recuperación a su correo');}
+async function logout(){if(DEMO){location.reload();return;}await sb.auth.signOut();location.reload();}
+
+async function afterLogin(){
+  if(DEMO) PERFIL=MEM.profesionales[0];
+  else { PERFIL = await safe(()=>API.get('profesionales',USER.id)) || {id:USER.id,nombres:''}; }
+  inactividad();
+  go('agenda');
+  if(!PERFIL.nombres) toast('Complete su perfil profesional (nombre y código MSP)');
+}
+function inactividad(){let t;const reset=()=>{clearTimeout(t);t=setTimeout(()=>{alertaSalida()},MINUTOS_INACTIVIDAD*60000)};['click','keydown','mousemove','touchstart'].forEach(e=>document.addEventListener(e,reset,{passive:true}));reset();}
+function alertaSalida(){ if(DEMO) return; sb.auth.signOut().then(()=>viewLogin('Su sesión se cerró por inactividad para proteger los datos de los pacientes.')); }
+
+/* ===================== Shell ===================== */
+let VIEW='agenda', PAC=null, TAB='datos';
+function shell(content){
+  const nav=[['agenda','Agenda y citas'],['pacientes','Pacientes'],['perfil','Mi perfil'],['auditoria','Auditoría']];
+  $('#app').innerHTML=`<header class="top"><b>HC Paliativos</b>${DEMO?'<span class="demo-tag">DEMO · DATOS FICTICIOS</span>':''}
+  <nav>${nav.map(([k,l])=>`<button class="${VIEW===k||(k==='pacientes'&&VIEW==='paciente')?'on':''}" onclick="go('${k}')">${l}</button>`).join('')}</nav>
+  <span class="muted" style="color:#e9e3f7">${h(PERFIL?.nombres||USER?.email||'')}</span>
+  <button class="btn sec sm" onclick="logout()">Salir</button></header><main>${content}</main>`;
+}
+async function go(v,arg){VIEW=v;window.scrollTo(0,0);
+  if(v==='agenda')return viewAgenda();
+  if(v==='pacientes')return viewPacientes();
+  if(v==='paciente'){if(arg){PAC=await API.get('pacientes',arg);TAB='datos';}return viewPaciente();}
+  if(v==='perfil')return viewPerfil();
+  if(v==='auditoria')return viewAuditoria();
+}
+
+/* ===================== Agenda / WhatsApp ===================== */
+async function viewAgenda(){
+  const [citas,pacs]=await Promise.all([API.list('citas',{},'fecha_hora',true),API.list('pacientes')]);
+  const pmap=Object.fromEntries(pacs.map(p=>[p.id,p]));
+  const desde=new Date();desde.setHours(0,0,0,0);
+  const prox=citas.filter(c=>new Date(c.fecha_hora)>=desde && !['Cancelada','Atendida','No asistió'].includes(c.estado));
+  const pasadas=citas.filter(c=>!prox.includes(c)).slice(-15).reverse();
+  shell(`<div class="flex space"><h1>Agenda</h1><button class="btn" onclick="go('pacientes')">+ Nueva cita (desde el paciente)</button></div>
+  <div class="card"><h2>Próximas citas</h2>${tablaCitas(prox,pmap,true)}</div>
+  <div class="card"><h2>Recientes / cerradas</h2>${tablaCitas(pasadas,pmap,false)}</div>
+  <p class="muted">El botón WhatsApp abre tu propia app de WhatsApp (web, escritorio o celular) con el mensaje ya escrito; solo presionas <b>Enviar</b>. Es gratis y el mensaje no incluye información clínica. Cuando el paciente responda, cambia el estado a "Confirmada" o "Reprogramar".</p>`);
+}
+function tablaCitas(list,pmap,acciones){
+  if(!list.length)return '<p class="muted">No hay citas.</p>';
+  return `<table><tr><th>Fecha</th><th>Hora</th><th>Paciente</th><th>Tipo</th><th>Estado</th>${acciones?'<th></th>':''}</tr>${list.map(c=>{const p=pmap[c.paciente_id]||{};const okWa=p.consentimiento_whatsapp&&waNumero(p.whatsapp).length>=11;
+  return `<tr><td>${fmtF(c.fecha_hora)}</td><td>${fmtH(c.fecha_hora)}</td><td><a href="#" onclick="go('paciente','${c.paciente_id}');return false">${h(p.apellidos)} ${h(p.nombres)}</a></td><td>${h(c.tipo)}</td>
+  <td><select onchange="cambiarEstado('${c.id}',this.value)" style="width:auto">${ESTADOS_CITA.map(e=>`<option ${e===c.estado?'selected':''}>${e}</option>`).join('')}</select>${c.recordatorio_at?`<div class="muted">Recordatorio: ${fmtF(c.recordatorio_at)} ${fmtH(c.recordatorio_at)}</div>`:''}</td>
+  ${acciones?`<td class="right"><button class="btn wa sm" ${okWa?'':'disabled title="Falta número de WhatsApp o autorización del paciente"'} onclick="enviarWA('${c.id}')">WhatsApp</button></td>`:''}</tr>`}).join('')}</table>`;
+}
+async function cambiarEstado(id,estado){await safe(()=>API.update('citas',id,{estado}));toast('Estado actualizado');}
+async function enviarWA(id){
+  const c=await API.get('citas',id), p=await API.get('pacientes',c.paciente_id);
+  if(!p.consentimiento_whatsapp)return toast('El paciente no autorizó contacto por WhatsApp');
+  const tpl=PERFIL.plantilla_whatsapp||'Hola {paciente}, le recordamos su cita el {fecha} a las {hora}. Responda SI para confirmar.';
+  const msg=tpl.replace(/{paciente}/g,p.nombres.split(' ')[0]).replace(/{profesional}/g,PERFIL.nombres||'').replace(/{fecha}/g,new Date(c.fecha_hora).toLocaleDateString('es-EC',{weekday:'long',day:'numeric',month:'long'})).replace(/{hora}/g,fmtH(c.fecha_hora)).replace(/{tipo}/g,(c.tipo||'').toLowerCase());
+  const url=`https://wa.me/${waNumero(p.whatsapp)}?text=${encodeURIComponent(msg)}`;
+  aviso(`<h2>Recordatorio por WhatsApp</h2><p class="muted">Para: ${h(p.nombres)} ${h(p.apellidos)} · +${h(waNumero(p.whatsapp))}</p><p style="white-space:pre-wrap;background:var(--pri3);padding:10px;border-radius:8px">${h(msg)}</p><a class="btn wa" style="display:inline-block;text-decoration:none" href="${h(url)}" target="_blank" rel="noopener">Abrir WhatsApp y enviar</a>`);
+  await safe(()=>API.update('citas',id,{estado:c.estado==='Programada'?'Recordatorio enviado':c.estado,recordatorio_at:new Date().toISOString()}));
+  if(VIEW==='agenda')viewAgenda();else viewPaciente();
+}
+
+/* ===================== Pacientes ===================== */
+async function viewPacientes(q=''){
+  const pacs=(await API.list('pacientes',{},'apellidos',true)).filter(p=>!p.archivado);
+  const f=q.toLowerCase();const lista=pacs.filter(p=>!f||`${p.nombres} ${p.apellidos} ${p.cedula} ${p.num_hc}`.toLowerCase().includes(f));
+  shell(`<div class="flex space"><h1>Pacientes</h1><button class="btn" onclick="formPaciente()">+ Nuevo paciente</button></div>
+  <div class="card"><input placeholder="Buscar por nombre, cédula o Nº HC" value="${h(q)}" oninput="clearTimeout(window._b);window._b=setTimeout(()=>viewPacientes(this.value),300)" id="bq">
+  <p></p><table><tr><th>Nº HC</th><th>Paciente</th><th>Cédula</th><th>Edad</th><th>Consentimiento</th></tr>
+  ${lista.map(p=>`<tr class="click" onclick="go('paciente','${p.id}')"><td>${h(p.num_hc)}</td><td><b>${h(p.apellidos)}</b> ${h(p.nombres)}</td><td>${h(p.cedula)}</td><td>${edad(p.fecha_nacimiento)}</td><td>${p.consentimiento_otorgado?'<span class="pill ok">Registrado</span>':'<span class="pill bad">Pendiente</span>'}</td></tr>`).join('')||'<tr><td colspan=5 class="muted">Sin pacientes</td></tr>'}</table></div>`);
+  if(q){const i=$('#bq');i.focus();i.setSelectionRange(q.length,q.length);}
+}
+function camposPaciente(p={}){
+  return `<div class="sec-h">1. DATOS DEL USUARIO/USUARIA</div>
+  <div class="row"><div><label>Nº Historia clínica</label><input name="num_hc" value="${h(p.num_hc)}"></div><div><label>Nombres *</label><input name="nombres" value="${h(p.nombres)}" required></div><div><label>Apellidos *</label><input name="apellidos" value="${h(p.apellidos)}" required></div><div><label>Cédula / Pasaporte</label><input name="cedula" value="${h(p.cedula)}"></div></div><p></p>
+  <div class="row"><div><label>Fecha de nacimiento</label><input type="date" name="fecha_nacimiento" value="${h(p.fecha_nacimiento)}"></div><div><label>Sexo</label><select name="sexo"><option value=""></option><option value="H" ${p.sexo==='H'?'selected':''}>1. Hombre</option><option value="M" ${p.sexo==='M'?'selected':''}>2. Mujer</option></select></div><div><label>Lugar de residencia habitual</label><input name="residencia" value="${h(p.residencia)}"></div></div><p></p>
+  <div class="row"><div style="flex:2"><label>Dirección</label><input name="direccion" value="${h(p.direccion)}"></div><div><label>Teléfonos</label><input name="telefonos" value="${h(p.telefonos)}"></div><div><label>WhatsApp para citas (ej. 0991234567)</label><input name="whatsapp" value="${h(p.whatsapp)}"></div></div>
+  <div class="sec-h">2. CUIDADOR/A PRINCIPAL</div>
+  <div class="row"><div><label>Parentesco</label><select name="cuidador_parentesco"><option value=""></option>${PARENTESCOS.map(x=>`<option ${x===p.cuidador_parentesco?'selected':''}>${x}</option>`).join('')}</select></div><div style="flex:2"><label>Nombre del cuidador/a principal</label><input name="cuidador_nombre" value="${h(p.cuidador_nombre)}"></div><div><label>Teléfonos</label><input name="cuidador_telefonos" value="${h(p.cuidador_telefonos)}"></div></div>
+  <div class="sec-h">CONSENTIMIENTO PARA EL TRATAMIENTO DE DATOS (LOPDP)</div>
+  <p class="muted">Imprima el documento de consentimiento (pestaña "Datos y consentimiento"), hágalo firmar por el paciente o su representante y luego marque aquí.</p>
+  <label class="chk"><input type="checkbox" name="consentimiento_otorgado" ${p.consentimiento_otorgado?'checked':''}> El titular o su representante firmó el consentimiento informado de tratamiento de datos</label><br>
+  <label class="chk"><input type="checkbox" name="consentimiento_whatsapp" ${p.consentimiento_whatsapp?'checked':''}> Autoriza recordatorios de citas por WhatsApp</label>
+  <div class="row" style="margin-top:8px"><div><label>Firmado por (nombre y relación)</label><input name="consentimiento_firmante" value="${h(p.consentimiento_firmante)}"></div><div><label>Fecha de firma</label><input type="date" name="consentimiento_fecha" value="${h((p.consentimiento_fecha||'').slice(0,10))}"></div></div>`;
+}
+function formPaciente(){
+  shell(`<h1>Nuevo paciente</h1><div class="card" id="fp">${camposPaciente()}<p></p><div class="flex"><button class="btn" onclick="guardarPaciente()">Guardar</button><button class="btn sec" onclick="go('pacientes')">Cancelar</button></div></div>`);
+}
+function limpiarPac(d){d.consentimiento_fecha=d.consentimiento_fecha||null;d.fecha_nacimiento=d.fecha_nacimiento||null;d.sexo=d.sexo||null;if(d.consentimiento_otorgado)d.consentimiento_version=VERSION_CONSENTIMIENTO;return d;}
+async function guardarPaciente(id){
+  const d=limpiarPac(formData($('#fp')));
+  if(!d.nombres||!d.apellidos)return toast('Nombres y apellidos son obligatorios');
+  const r=await safe(()=>id?API.update('pacientes',id,d):API.insert('pacientes',d));
+  if(r){toast('Paciente guardado');PAC=r;VIEW='paciente';viewPaciente();}
+}
+
+async function viewPaciente(){
+  const p=PAC;if(!p)return go('pacientes');
+  const tabs=[['datos','Datos y consentimiento'],['h058','Form. 058'],['esas','ESAS'],['escalas','Escalas (componentes)'],['evol','Evoluciones'],['ci','Consentimiento informado (024)'],['ordenes','Exámenes y receta'],['citas','Citas'],['export','Exportar / derechos']];
+  shell(`<div class="flex space"><div><h1 style="margin-bottom:4px">${h(p.apellidos)} ${h(p.nombres)}</h1><div class="muted">HC ${h(p.num_hc)||'—'} · CI ${h(p.cedula)||'—'} · ${edad(p.fecha_nacimiento)} años · ${p.sexo==='H'?'Hombre':p.sexo==='M'?'Mujer':''}</div></div>
+  ${p.consentimiento_otorgado?'<span class="pill ok">Consentimiento registrado</span>':'<span class="pill bad">Consentimiento pendiente</span>'}</div><p></p>
+  <div class="tabs">${tabs.map(([k,l])=>`<button class="${TAB===k?'on':''}" onclick="TAB='${k}';viewPaciente()">${l}</button>`).join('')}</div><div id="tab"></div>`);
+  const fn={datos:tabDatos,h058:tab058,esas:tabEsas,escalas:tabEscalas,evol:tabEvol,ci:tabCI,ordenes:tabOrdenes,citas:tabCitas,export:tabExport}[TAB];await fn();
+}
+function tabDatos(){
+  $('#tab').innerHTML=`<div class="card" id="fp">${camposPaciente(PAC)}<p></p><div class="flex"><button class="btn" onclick="guardarPaciente('${PAC.id}')">Guardar cambios</button><button class="btn sec" onclick="imprimirConsentimiento()">Imprimir autorización de datos (LOPDP)</button><button class="btn sec" onclick="archivar()">Archivar paciente</button></div></div>`;
+}
+async function archivar(){if(!await ask('¿Archivar este paciente? No se borra ningún dato; solo deja de aparecer en la lista.'))return;await safe(()=>API.update('pacientes',PAC.id,{archivado:true}));go('pacientes');}
+
+/* ===================== Bibliotecas: CIE-10 y CNMB ===================== */
+const norm=t=>(t||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/\./g,'');
+let CIE=null, CNMB=null;
+async function cargarCIE(){if(CIE)return CIE;try{const r=await fetch('cie10.json');CIE=(await r.json()).map(([c,d])=>({c,d,n:norm(c+' '+d),k:norm(c)}));}catch(e){CIE=[];toast('No se pudo cargar la biblioteca CIE-10 (abra la app desde su dirección web, no como archivo).');}return CIE;}
+async function cargarCNMB(){if(CNMB)return CNMB;try{const r=await fetch('cnmb.json');if(!r.ok)throw 0;CNMB=(await r.json()).map(m=>({...m,n:norm([m.dci,m.forma,m.conc,m.atc].join(' '))}));}catch(e){CNMB=[];}return CNMB;}
+function buscar(lista,q,max=15){const t=norm(q).trim();if(t.length<2)return[];const ws=t.split(/\s+/);const r=[];for(const x of lista){if(ws.every(w=>x.n.includes(w)))r.push(x);if(r.length>400)break;}
+  return r.sort((a,b)=>((b.k||'').startsWith(t)-(a.k||'').startsWith(t))||(a.c||a.dci||'').localeCompare(b.c||b.dci||'')).slice(0,max);}
+function acCerrar(){document.querySelectorAll('.ac-list').forEach(x=>x.remove());}
+document.addEventListener('click',e=>{if(!e.target.closest('.ac'))acCerrar();});
+function acMostrar(input,items,render,pick){acCerrar();if(!items.length)return;const box=document.createElement('div');box.className='ac-list';box.setAttribute('role','listbox');
+  box.innerHTML=items.map((x,i)=>`<div role="option" data-i="${i}">${render(x)}</div>`).join('');
+  box.addEventListener('mousedown',e=>{const d=e.target.closest('[data-i]');if(d){e.preventDefault();pick(items[+d.dataset.i]);acCerrar();}});
+  input.parentElement.appendChild(box);
+  input.onkeydown=e=>{const ds=[...box.querySelectorAll('[data-i]')];if(!document.body.contains(box))return;let i=ds.findIndex(d=>d.classList.contains('on'));
+    if(e.key==='ArrowDown'){e.preventDefault();i=Math.min(ds.length-1,i+1);}else if(e.key==='ArrowUp'){e.preventDefault();i=Math.max(0,i-1);}else if(e.key==='Enter'&&i>=0){e.preventDefault();pick(items[i]);acCerrar();return;}else if(e.key==='Escape'){acCerrar();return;}else return;
+    ds.forEach(d=>d.classList.remove('on'));ds[i]?.classList.add('on');ds[i]?.scrollIntoView({block:'nearest'});};}
+async function acCIE(input,pref,i){const l=await cargarCIE();const it=buscar(l,input.value);
+  acMostrar(input,it,x=>`<b>${h(x.c)}</b>${h(x.d)}`,x=>{const f=input.closest('form,#f058,.card');f.querySelector(`[name="${pref}_${i}_desc"]`).value=x.d;f.querySelector(`[name="${pref}_${i}_cie"]`).value=x.c;});}
+const NIV={G:'médico general o especialista',E:'especialista en la patología',H:'nivel hospitalario',HE:'hospitalario, especialista',K:'kits de emergencia',F:'continuidad en primer nivel'};
+const descNivel=n=>(n||'').split(/[,;]\s*/).map(t=>{const pr=/\(p\)/.test(t),b=t.replace(/\(p\)/,'').trim();return (b?NIV[b]||b:'cualquier prescriptor')+(pr?', bajo protocolo':'');}).join(' / ');
+const OPIOIDES_POT=['morfina','oxicodona','fentanilo','metadona','hidromorfona','buprenorfina','tapentadol'];
+async function acCNMB(input,destino){const l=await cargarCNMB();
+  if(!l.length){acMostrar(input,[{}],()=>'<small>La biblioteca del CNMB 12.ª revisión aún no está cargada (falta el archivo cnmb.json).</small>',()=>{});return;}
+  const it=buscar(l,input.value,20);
+  acMostrar(input,it,m=>`<b>${h(m.dci)}</b>${h(m.forma)} ${h(m.conc)}<small>${h(m.atc)} · Vía: ${h(m.via)} · Prescripción: ${h(m.nivel_presc)} (${h(descNivel(m.nivel_presc))})${m.niveles?' · Nivel de atención: '+h(m.niveles):''}</small>`,m=>{
+    const ta=document.querySelector(`[name="${destino}"]`);const linea=`• ${m.dci} ${m.conc} — ${m.forma} — vía ${m.via}: dosis ____ cada ____ h`;
+    ta.value=(ta.value.trim()?ta.value.replace(/\s*$/,'\n'):'')+linea;input.value='';
+    const dn=norm(m.dci);const f=ta.closest('#f058');if(f){if(dn.includes('morfina'))f.querySelector('[name=prescribe_morfina]').checked=true;else if(OPIOIDES_POT.some(o=>dn.includes(o)))f.querySelector('[name=prescribe_otro_opioide]').checked=true;}
+    ta.focus();});}
+const buscadorCNMB=dest=>`<div class="ac" style="margin-bottom:8px"><input placeholder="Buscar medicamento en el CNMB (12.ª rev.): escriba el principio activo…" oninput="acCNMB(this,'${dest}')" autocomplete="off"></div>`;
+
+/* ===================== Formulario 058 ===================== */
+async function tab058(){
+  const hs=await API.list('historias_058',{paciente_id:PAC.id},'fecha_atencion',false);
+  $('#tab').innerHTML=`<div class="card"><div class="flex space"><h2>Historias Form. 058</h2><button class="btn" onclick="editar058()">+ Nueva historia 058</button></div>
+  <table><tr><th>Fecha de inicio de atención</th><th>Diagnóstico principal</th><th>Estado</th><th></th></tr>
+  ${hs.map(x=>`<tr><td>${fmtF(x.fecha_atencion)}</td><td>${h(x.datos?.dx_ingreso?.[0]?.desc)} ${h(x.datos?.dx_ingreso?.[0]?.cie)}</td><td>${x.firmada?`<span class="pill ok">Firmada ${fmtF(x.firmada_at)}</span>`:'<span class="pill warn">Borrador</span>'}</td>
+  <td class="right"><button class="btn sec sm" onclick="editar058('${x.id}')">${x.firmada?'Ver':'Editar'}</button> <button class="btn sec sm" onclick="imprimir058('${x.id}')">Imprimir</button></td></tr>`).join('')||'<tr><td colspan=4 class="muted">Sin historias registradas</td></tr>'}</table></div>`;
+}
+function dxRows(pref,arr=[]){let s='<table><tr><th>Diagnóstico</th><th style="width:110px">CIE-10</th><th style="width:150px">DEF / PRES</th></tr>';for(let i=0;i<6;i++){const d=arr[i]||{};s+=`<tr><td class="ac"><input name="${pref}_${i}_desc" value="${h(d.desc)}" placeholder="Escriba el diagnóstico o el código…" autocomplete="off" oninput="acCIE(this,'${pref}',${i})"></td><td class="ac"><input name="${pref}_${i}_cie" value="${h(d.cie)}" autocomplete="off" oninput="acCIE(this,'${pref}',${i})"></td><td><label class="chk"><input type="radio" name="${pref}_${i}_tipo" value="DEF" ${d.tipo==='DEF'?'checked':''}>DEF</label><label class="chk"><input type="radio" name="${pref}_${i}_tipo" value="PRES" ${d.tipo==='PRES'?'checked':''}>PRES</label></td></tr>`;}return s+'</table>';}
+const siNo=(n,v)=>`<label class="chk"><input type="radio" name="${n}" value="SI" ${v==='SI'?'checked':''}>SI</label><label class="chk"><input type="radio" name="${n}" value="NO" ${v==='NO'?'checked':''}>NO</label>`;
+async function editar058(id){
+  const x=id?await API.get('historias_058',id):{datos:{institucion:PERFIL.institucion,establecimiento:PERFIL.establecimiento,servicio:'Cuidados Paliativos'},fecha_atencion:hoy()};
+  const d=x.datos||{}, ro=!!x.firmada, p=PAC;
+  $('#tab').innerHTML=`<div class="card" id="f058">
+  ${ro?'<div class="notice">Esta historia está <b>firmada</b> y no puede modificarse (integridad del registro clínico). Para corregir o complementar, registre una evolución.</div>':''}
+  <div class="row"><div><label>Institución del sistema</label><input name="institucion" value="${h(d.institucion)}"></div><div><label>Establecimiento de salud</label><input name="establecimiento" value="${h(d.establecimiento)}"></div><div><label>Referido de</label><input name="referido_de" value="${h(d.referido_de)}"></div><div><label>Servicio</label><input name="servicio" value="${h(d.servicio)}"></div></div>
+  <div class="sec-h">1. DATOS DEL USUARIO/USUARIA · 2. CUIDADOR/A PRINCIPAL</div>
+  <p class="muted">${h(p.nombres)} ${h(p.apellidos)} · CI ${h(p.cedula)} · Nac. ${fmtF(p.fecha_nacimiento)} · Residencia: ${h(p.residencia)} · Dir.: ${h(p.direccion)} · Tel.: ${h(p.telefonos)}<br>Cuidador: ${h(p.cuidador_parentesco)} — ${h(p.cuidador_nombre)} · Tel.: ${h(p.cuidador_telefonos)}<br>(Se editan en la pestaña "Datos y consentimiento"; al firmar se guarda una copia fija en la historia.)</p>
+  <div style="max-width:240px"><label>Fecha de inicio de atención</label><input type="date" name="fecha_atencion" value="${h(x.fecha_atencion)}"></div>
+  <div class="sec-h">3. DIAGNÓSTICO AL INGRESO A CP</div>${dxRows('dxi',d.dx_ingreso)}
+  <p></p><label>Patología por la que ingresa a CP</label><label class="chk"><input type="radio" name="patologia" value="ONCOLÓGICA" ${d.patologia==='ONCOLÓGICA'?'checked':''}>Oncológica</label><label class="chk"><input type="radio" name="patologia" value="NO ONCOLÓGICA" ${d.patologia==='NO ONCOLÓGICA'?'checked':''}>No oncológica</label>
+  <div class="sec-h">4. MOTIVO DE CONSULTA</div><textarea name="motivo">${h(d.motivo)}</textarea>
+  <div class="sec-h">5. ENFERMEDAD ACTUAL (incluye tratamientos realizados)</div><textarea name="enfermedad_actual" style="min-height:140px">${h(d.enfermedad_actual)}</textarea>
+  <div class="sec-h">6. ANTECEDENTES PATOLÓGICOS PERSONALES Y HÁBITOS</div><p class="muted" style="margin-top:-4px">Alergias, hábitos, drogas, aficiones, carácter, valores, estilos de vida, medicamentos de uso habitual.</p><textarea name="antecedentes" style="min-height:120px">${h(d.antecedentes)}</textarea>
+  <div class="sec-h">7. CONOCIMIENTO DE LA ENFERMEDAD</div>
+  <div class="grid2"><div><b>Del paciente</b><p>Conoce el diagnóstico: ${siNo('conoce_dx',d.conoce_dx)}</p><p>Conoce el pronóstico: ${siNo('conoce_pronostico',d.conoce_pronostico)}</p><p>Decisiones anticipadas: ${siNo('decisiones_anticipadas',d.decisiones_anticipadas)}</p><p>Testamento vital: ${siNo('testamento_vital',d.testamento_vital)}</p></div>
+  <div><b>Del familiar / cuidador principal</b><p>Conoce el diagnóstico y pronóstico: ${siNo('familiar_conoce',d.familiar_conoce)}</p></div></div>
+  <label>7a. Observaciones</label><textarea name="obs_conocimiento">${h(d.obs_conocimiento)}</textarea>
+  <div class="sec-h">8. EXAMEN FÍSICO</div>
+  <div class="row"><div><label>TA (mmHg)</label><input name="sv_ta" value="${h(d.sv_ta)}"></div><div><label>FC (lpm)</label><input name="sv_fc" value="${h(d.sv_fc)}"></div><div><label>FR (rpm)</label><input name="sv_fr" value="${h(d.sv_fr)}"></div><div><label>T° (°C)</label><input name="sv_t" value="${h(d.sv_t)}"></div><div><label>SatO₂ (%)</label><input name="sv_sat" value="${h(d.sv_sat)}"></div><div><label>Peso (kg)</label><input name="sv_peso" value="${h(d.sv_peso)}"></div></div><p></p>
+  <textarea name="examen_fisico" style="min-height:140px" placeholder="Hallazgos por regiones. Indique localización de lesiones, úlceras por presión, dolor, edemas, dispositivos...">${h(d.examen_fisico)}</textarea>
+  <div class="sec-h">9. ESAS · 10. SISTEMA DE VALORACIÓN POR COMPONENTES</div>
+  <p class="muted">Toque una escala para llenarla en una ventana. Se guardan como evaluaciones seriadas por fecha y se imprimen en el formulario.</p>
+  <div class="esc-btns">${['ESAS',...Object.keys(ESC_NOMBRE)].map(t=>`<button type="button" class="btn sec" onclick="abrirEscala('${t}')">${t==='ESAS'?'ESAS (síntomas)':ESC_NOMBRE[t]}</button>`).join('')}</div>
+  <div id="resEsc" style="margin-top:10px">${await resumenEscalas()}</div>
+  <label>10a. Observaciones</label><textarea name="obs_componentes">${h(d.obs_componentes)}</textarea>
+  <div class="sec-h">11. DIAGNÓSTICOS POST EVALUACIÓN CP</div>${dxRows('dxp',d.dx_post)}
+  <div class="sec-h">12. EGRESO / REFERENCIA</div>
+  <div class="row"><div><label>Fecha de egreso</label><input type="date" name="egreso_fecha" value="${h(d.egreso_fecha)}"></div><div><label>Tipo</label><select name="egreso_tipo"><option value=""></option>${['A establecimiento','Al domicilio','Fallecimiento'].map(o=>`<option ${o===d.egreso_tipo?'selected':''}>${o}</option>`).join('')}</select></div><div><label>Establecimiento (si aplica)</label><input name="egreso_establecimiento" value="${h(d.egreso_establecimiento)}"></div></div><p></p>
+  <div class="row"><div><label>Fecha de fallecimiento</label><input type="date" name="fallec_fecha" value="${h(d.fallec_fecha)}"></div><div style="flex:3"><label>Lugar de fallecimiento</label>${LUGAR_FALLEC.map(o=>`<label class="chk"><input type="radio" name="fallec_lugar" value="${o}" ${d.fallec_lugar===o?'checked':''}>${o}</label>`).join('')}</div></div>
+  <div class="sec-h">13. TRATAMIENTO (farmacológico y no farmacológico)</div>${ro?'':buscadorCNMB('tratamiento')}<textarea name="tratamiento" style="min-height:140px">${h(d.tratamiento)}</textarea>
+  <p><label class="chk"><input type="checkbox" name="prescribe_morfina" ${d.prescribe_morfina?'checked':''}>Prescribe morfina</label><label class="chk"><input type="checkbox" name="prescribe_otro_opioide" ${d.prescribe_otro_opioide?'checked':''}>Prescribe otro opioide potente</label><label class="chk"><input type="checkbox" name="ya_recibia_opioide" ${d.ya_recibia_opioide?'checked':''}>Ya recibía opioide potente</label></p>
+  <div class="sec-h">14. FUENTE DE INFORMACIÓN</div><input name="fuente" value="${h(d.fuente)}" placeholder="Paciente, cuidador, historia clínica de referencia...">
+  <div class="sec-h">15. DATOS DEL PROFESIONAL EN SALUD</div>
+  <p class="muted">${h(PERFIL.nombres)||'<span style=color:var(--bad)>Complete su nombre en "Mi perfil"</span>'} · Código MSP: ${h(PERFIL.codigo_msp)||'—'} · La fecha y hora se registran al firmar.</p>
+  <p></p>${ro?`<button class="btn sec" onclick="imprimir058('${x.id}')">Imprimir</button>`:`<div class="flex"><button class="btn" onclick="guardar058(${id?`'${id}'`:'null'},false)">Guardar borrador</button><button class="btn sec" onclick="guardar058(${id?`'${id}'`:'null'},true)">Guardar y firmar</button><button class="btn sec" onclick="tab058()">Volver</button></div>`}
+  </div>`;
+  if(ro)$('#f058').querySelectorAll('input,select,textarea').forEach(e=>e.disabled=true);
+}
+function leerDx(f,pref){const a=[];for(let i=0;i<6;i++){const desc=f[`${pref}_${i}_desc`],cie=f[`${pref}_${i}_cie`],tipo=f[`${pref}_${i}_tipo`];delete f[`${pref}_${i}_desc`];delete f[`${pref}_${i}_cie`];delete f[`${pref}_${i}_tipo`];if(desc||cie)a.push({desc,cie,tipo});}return a;}
+async function guardar058(id,firmar){
+  const f=formData($('#f058'));const fecha=f.fecha_atencion||hoy();delete f.fecha_atencion;
+  f.dx_ingreso=leerDx(f,'dxi');f.dx_post=leerDx(f,'dxp');
+  if(firmar){
+    if(!PERFIL.nombres||!PERFIL.codigo_msp)return toast('Complete su nombre y código MSP en "Mi perfil" antes de firmar');
+    if(!await ask('Al firmar, la historia queda bloqueada y no podrá modificarse. ¿Continuar?'))return;
+    const p=PAC;f.paciente_snapshot={num_hc:p.num_hc,nombres:p.nombres,apellidos:p.apellidos,cedula:p.cedula,fecha_nacimiento:p.fecha_nacimiento,edad:edad(p.fecha_nacimiento),sexo:p.sexo,residencia:p.residencia,direccion:p.direccion,telefonos:p.telefonos,cuidador_parentesco:p.cuidador_parentesco,cuidador_nombre:p.cuidador_nombre,cuidador_telefonos:p.cuidador_telefonos};
+    f.profesional={nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp,fecha_firma:new Date().toISOString()};
+  }
+  const row={datos:f,fecha_atencion:fecha};
+  let r=await safe(async()=>{
+    let rr=id?await API.update('historias_058',id,row):await API.insert('historias_058',{...row,paciente_id:PAC.id});
+    if(firmar) rr=await API.update('historias_058',rr.id,{firmada:true});
+    return rr;
+  });
+  if(r){toast(firmar?'Historia firmada':'Borrador guardado');tab058();}
+}
+
+/* ===================== ESAS ===================== */
+const colorEsas=v=>v===''||v==null?'':`background:hsl(${120-v*12},70%,${88-v*2}%)`;
+async function tabEsas(){
+  const ev=await API.list('esas',{paciente_id:PAC.id},'fecha',true);
+  $('#tab').innerHTML=`<div class="card"><div class="flex space"><h2>9. Registro de intensidad de síntomas de Edmonton (ESAS) adaptado</h2><button class="btn" onclick="abrirEscala('ESAS')">+ Nueva evaluación ESAS</button></div>
+  ${ev.length?`<div style="overflow-x:auto"><table><tr><th>Síntoma</th>${ev.map(e=>`<th class="right">${fmtF(e.fecha)}</th>`).join('')}</tr>
+  ${ESAS_SINT.map(([k,l])=>`<tr><td>${l}</td>${ev.map(e=>`<td><div class="esas-cell" style="${colorEsas(e.valores[k])}">${h(e.valores[k])}</div></td>`).join('')}</tr>`).join('')}
+  <tr><td><b>Total</b></td>${ev.map(e=>`<td class="right"><b>${e.total}</b></td>`).join('')}</tr></table></div>`:'<p class="muted">Sin evaluaciones.</p>'}</div>`;
+}
+const ESAS_OP=[...Array(11).keys()].map(v=>[v,v===0?'Sin síntoma':v===10?'Máxima intensidad':v<=3?'Leve':v<=6?'Moderado':'Intenso']);
+
+/* ===================== Escalas (componentes) ===================== */
+async function tabEscalas(){
+  const ev=await API.list('escalas',{paciente_id:PAC.id},'fecha',true);
+  const tipos=Object.keys(ESC_NOMBRE);
+  $('#tab').innerHTML=`<div class="card"><h2>Nueva valoración</h2><p class="muted">Toque una escala: se abre una ventana con listas desplegables y el puntaje se calcula solo.</p>
+  <div class="esc-btns">${tipos.map(t=>`<button class="btn sec" onclick="abrirEscala('${t}')">${ESC_NOMBRE[t]}</button>`).join('')}</div></div>
+  <div class="card"><h2>10. Sistema de valoración por componentes</h2>
+  <table><tr><th>Componente</th><th>Evaluaciones (fecha · puntaje · interpretación)</th></tr>
+  ${tipos.map(t=>`<tr><td><b>${ESC_NOMBRE[t]}</b></td><td>${ev.filter(e=>e.tipo===t).map(e=>`<span class="pill" style="margin:2px">${fmtF(e.fecha)} · ${e.puntaje??''} ${h(e.interpretacion)}</span>`).join('')||'<span class="muted">—</span>'}</td></tr>`).join('')}</table></div>`;
+}
+async function resumenEscalas(){
+  const [es,ev]=await Promise.all([API.list('esas',{paciente_id:PAC.id},'fecha',false),API.list('escalas',{paciente_id:PAC.id},'fecha',false)]);const ord=(a,b)=>(b.fecha+(b.created_at||'')).localeCompare(a.fecha+(a.created_at||''));es.sort(ord);ev.sort(ord);
+  const u=es[0];const ult=Object.keys(ESC_NOMBRE).map(t=>ev.find(e=>e.tipo===t)).filter(Boolean);
+  if(!u&&!ult.length)return '<p class="muted">Aún no hay escalas registradas.</p>';
+  return `<table><tr><th>Última evaluación</th><th>Fecha</th><th>Resultado</th></tr>${u?`<tr><td>ESAS</td><td>${fmtF(u.fecha)}</td><td>Total ${u.total} · ${ESAS_SINT.filter(([k])=>u.valores[k]>=7).map(([,l])=>l).join(', ')||'sin síntomas intensos'}</td></tr>`:''}
+  ${ult.map(e=>`<tr><td>${ESC_NOMBRE[e.tipo]}</td><td>${fmtF(e.fecha)}</td><td>${e.puntaje??''} ${h(e.interpretacion)}</td></tr>`).join('')}</table>`;
+}
+const LEYENDA={ESAS:'0 = sin síntoma · 10 = máxima intensidad. Registre lo que refiere el paciente (o el cuidador si no puede responder).',KPS_PPS:'KPS y PPS de 0 a 100 %, en saltos de 10.',BARTHEL:'100 independiente · ≥60 dependiente leve · 40–55 moderado · 20–35 severo · <20 total.',PFEIFFER:'Un punto por error. 0–2 normal · 3–4 deterioro leve · 5–7 moderado · 8–10 severo.',DME:'Puntaje = (10 − ítem 1) + ítem 3. Malestar emocional si ≥9.',GIJON:'≤7 situación social buena · 8–9 intermedia · ≥10 deterioro social severo.',ZARIT:'Autoadministrado por el cuidador. ≤46 sin sobrecarga · 47–55 ligera · ≥56 intensa.',NEC_ESPIRITUAL:'Registre si se identifican necesidades espirituales y descríbalas.'};
+function abrirEscala(t){
+  const nombre=t==='ESAS'?'ESAS · Intensidad de síntomas de Edmonton':ESC_NOMBRE[t];
+  const m=document.createElement('div');m.className='modal';m.id='mEsc';
+  m.innerHTML=`<div class="card big" role="dialog" aria-label="${h(nombre)}"><div class="mhead"><b>${h(nombre)}</b><button class="btn sec sm" onclick="cerrarEscala()">Cerrar</button></div>
+  <div class="mbody" id="fesc"><div class="leyenda">${LEYENDA[t]}</div>${formEscala(t)}</div>
+  <div class="mfoot"><span>Resultado: <span class="score" id="escRes">—</span> <span id="escInt" class="muted"></span></span><span style="flex:1"></span><button class="btn sec" onclick="cerrarEscala()">Cancelar</button><button class="btn" onclick="guardarEscala('${t}')">Guardar</button></div></div>`;
+  document.body.appendChild(m);calcEscala(t);
+}
+function cerrarEscala(){$('#mEsc')?.remove();}
+async function trasEscala(){cerrarEscala();if(TAB==='esas')tabEsas();else if(TAB==='escalas')tabEscalas();else if($('#resEsc'))$('#resEsc').innerHTML=await resumenEscalas();}
+function formEscala(t){
+  let s=`<div style="max-width:200px"><label>Fecha</label><input type="date" name="fecha" value="${hoy()}"></div><p></p>`;
+  const opt=(n,arr)=>`<select name="${n}" onchange="calcEscala('${t}')"><option value="">Seleccione…</option>${arr.map(([v,l])=>`<option value="${v}">${v}${l?' — '+l:''}</option>`).join('')}</select>`;
+  const q=(l,n,arr)=>`<div class="qrow"><div>${l}</div>${opt(n,arr)}</div>`;
+  if(t==='ESAS')s+=ESAS_SINT.map(([k,l])=>q(l,k,ESAS_OP)).join('');
+  if(t==='KPS_PPS')s+=`<label>Karnofsky (KPS)</label>${opt('kps',KPS)}<p></p><label>Palliative Performance Scale (PPS): Ambulación · Actividad · Evidencia de enfermedad · Autocuidado · Ingesta · Conciencia</label>${opt('pps',PPS)}`;
+  if(t==='BARTHEL')s+=BARTHEL.map(([k,l,o])=>q(l,k,o)).join('');
+  if(t==='PFEIFFER')s+=PFEIFFER.map((x,i)=>q(`${i+1}. ${x}`,'p'+i,[[0,'Correcto'],[1,'Error']])).join('');
+  if(t==='DME')s+=`${q('<b>1.</b> ¿Cómo se encuentra de ánimo? (0 muy mal · 10 muy bien)','i1',[...Array(11).keys()].map(v=>[v,v===0?'Muy mal':v===10?'Muy bien':'']))}
+  ${q('<b>2.</b> ¿Hay algo que le preocupe?','i2',[['SI','Sí'],['NO','No']])}<p>Tipo de preocupación: ${['Económicos','Familiares','Emocionales','Espirituales','Somáticos','Otros'].map(x=>`<label class="chk"><input type="checkbox" name="preoc_${x}">${x}</label>`).join('')}</p><label>Describa</label><input name="i2_desc">
+  ${q('<b>3.</b> ¿Cómo lleva esta situación? (0 no le cuesta nada · 10 le cuesta mucho)','i3',[...Array(11).keys()].map(v=>[v,v===0?'No le cuesta nada':v===10?'Le cuesta mucho':'']))}
+  ${q('<b>4.</b> ¿Se observan signos externos de malestar?','i4',[['SI','Sí'],['NO','No']])}<p>${['Expresión facial','Aislamiento','Demanda constante de compañía / atención','Alteraciones del comportamiento nocturno','Otros'].map(x=>`<label class="chk"><input type="checkbox" name="signo_${x}">${x}</label>`).join('')}</p><label>Observaciones</label><input name="obs">`;
+  if(t==='GIJON')s+=GIJON.map(([k,l,o])=>`<label style="margin-top:10px">${l}</label>${opt(k,o.map((x,i)=>[i+1,x]))}`).join('');
+  if(t==='ZARIT')s+=ZARIT.map((x,i)=>q(`${i+1}. ${x}`,'z'+i,ZARIT_OP.map((y,j)=>[j,y]))).join('');
+  if(t==='NEC_ESPIRITUAL')s+=`<label>Necesidades espirituales identificadas</label><select name="presente" onchange="calcEscala('NEC_ESPIRITUAL')"><option value=""></option><option>Presentes</option><option>Ausentes</option><option>No valorable</option></select><p></p><label>Descripción (sentido, valores, creencias, reconciliación, trascendencia…)</label><textarea name="desc"></textarea>`;
+  return s;
+}
+function calcEscala(t){
+  const f=formData($('#fesc'));let p=null,i='';
+  const n=k=>f[k]===''||f[k]===undefined?null:+f[k];
+  if(t==='KPS_PPS'){p=n('kps');i=`KPS ${f.kps||'—'}% · PPS ${f.pps||'—'}%`;}
+  if(t==='BARTHEL'){const v=BARTHEL.map(([k])=>n(k));if(v.every(x=>x!==null)){p=v.reduce((a,b)=>a+b,0);i=p===100?'Independiente':p>=60?'Dependiente leve':p>=40?'Dependiente moderado':p>=20?'Dependiente severo':'Dependiente total';}}
+  if(t==='ESAS'){const v=ESAS_SINT.map(([k])=>n(k));if(v.every(x=>x!==null)){p=v.reduce((a,b)=>a+b,0);i='Total ESAS';}}
+  if(t==='PFEIFFER'){const v=PFEIFFER.map((_,k)=>n('p'+k));if(v.every(x=>x!==null)){p=v.reduce((a,b)=>a+b,0);}else{p=null;}if(p!==null)i=p<=2?'Normal':p<=4?'Leve deterioro cognitivo':p<=7?'Moderado deterioro cognitivo':'Severo deterioro cognitivo';}
+  if(t==='DME'){if(n('i1')!==null&&n('i3')!==null){p=(10-n('i1'))+n('i3');i=p>=9?'Malestar emocional detectado (≥9)':'Sin malestar emocional significativo';}}
+  if(t==='GIJON'){const v=GIJON.map(([k])=>n(k));if(v.every(x=>x!==null)){p=v.reduce((a,b)=>a+b,0);i=p<=7?'Situación social buena (bajo riesgo de institucionalización)':p<=9?'Situación intermedia':'Deterioro social severo (alto riesgo de institucionalización)';}}
+  if(t==='ZARIT'){const v=ZARIT.map((_,k)=>n('z'+k));if(v.every(x=>x!==null)){p=v.reduce((a,b)=>a+b,0);i=p<=46?'Ausencia de sobrecarga':p<=55?'Sobrecarga ligera':'Sobrecarga intensa';}}
+  if(t==='NEC_ESPIRITUAL'){i=f.presente||'';}
+  $('#escRes').textContent=p??'—';$('#escInt').textContent=i;return {p,i,f};
+}
+async function guardarEscala(t){
+  const {p,i,f}=calcEscala(t);const fecha=f.fecha||hoy();delete f.fecha;
+  if(t==='KPS_PPS'){if(!f.kps&&!f.pps)return toast('Seleccione KPS y/o PPS');}
+  else if(t==='NEC_ESPIRITUAL'){if(!f.presente)return toast('Seleccione una opción');}
+  else if(p===null)return toast('Complete todos los ítems de la escala');
+  let ok;
+  if(t==='ESAS'){const valores={};ESAS_SINT.forEach(([k])=>valores[k]=+f[k]);ok=await safe(()=>API.insert('esas',{paciente_id:PAC.id,fecha,valores,total:p}));}
+  else ok=await safe(()=>API.insert('escalas',{paciente_id:PAC.id,fecha,tipo:t,puntaje:p,interpretacion:i,detalle:f}));
+  if(ok){toast('Valoración guardada');trasEscala();}
+}
+
+/* ===================== Evoluciones ===================== */
+async function tabEvol(){
+  const ev=await API.list('evoluciones',{paciente_id:PAC.id},'fecha',false);
+  $('#tab').innerHTML=`<div class="card" id="fevo"><h2>Nueva evolución / seguimiento</h2>
+  <div class="row"><div><label>Modalidad</label><select name="modalidad"><option>Consulta</option><option>Visita domiciliaria</option><option>Telemedicina</option><option>Llamada telefónica</option><option>Addendum / corrección</option></select></div><div></div></div><p></p>
+  <label>Evolución (S/O/A/P)</label><textarea name="nota" style="min-height:130px"></textarea><p></p><label>Indicaciones / prescripciones</label>${buscadorCNMB('indicaciones')}<textarea name="indicaciones"></textarea><p></p>
+  <button class="btn" onclick="guardarEvol()">Guardar evolución</button><p class="muted">Las evoluciones no se pueden editar ni borrar una vez guardadas; registre un addendum si necesita corregir.</p></div>
+  ${ev.map(e=>`<div class="card"><div class="flex space"><b>${fmtF(e.fecha)} ${fmtH(e.fecha)} · ${h(e.modalidad)}</b></div><p style="white-space:pre-wrap">${h(e.nota)}</p>${e.indicaciones?`<p class="muted" style="white-space:pre-wrap"><b>Indicaciones:</b> ${h(e.indicaciones)}</p>`:''}</div>`).join('')}`;
+}
+async function guardarEvol(){const f=formData($('#fevo'));if(!f.nota.trim())return toast('Escriba la evolución');if(await safe(()=>API.insert('evoluciones',{paciente_id:PAC.id,fecha:new Date().toISOString(),...f}))){toast('Evolución guardada');tabEvol();}}
+
+/* ===================== Consentimiento informado clínico · Form. 024 (AM 5316) ===================== */
+const LET_MEDIDAS=['Reanimación cardiopulmonar (RCP)','Intubación y ventilación mecánica invasiva','Ventilación mecánica no invasiva','Ingreso a Unidad de Cuidados Intensivos','Hemodiálisis / diálisis','Nutrición artificial (sonda / parenteral)','Hidratación intravenosa','Antibióticos','Transfusiones','Cirugía','Quimioterapia / radioterapia con fin curativo','Exámenes de laboratorio e imagen de rutina','Traslado a hospital / emergencia'];
+const CI_PLANTILLAS={
+ INGRESO_CP:{titulo:'Atención integral en cuidados paliativos (consulta, domicilio y telemedicina)',tipo:'Terapéutico',
+  que:'Es la atención de un equipo de salud que busca aliviar el dolor y otros síntomas (falta de aire, náusea, cansancio, insomnio, angustia) y apoyar a usted y a su familia en lo emocional, social y espiritual, durante una enfermedad avanzada. No reemplaza los tratamientos de su enfermedad: puede recibirse al mismo tiempo.',
+  como:'Mediante consultas, visitas a su domicilio o atención por telemedicina. Se le harán preguntas, examen físico y escalas de valoración; se indicarán medicamentos y cuidados, y se enseñará a su cuidador/a. Se planificarán con usted las decisiones sobre su atención.',
+  duracion:'Mientras usted lo necesite y lo desee. Cada consulta dura aproximadamente 30 a 60 minutos.',
+  beneficios:'Alivio de síntomas, mejor calidad de vida, acompañamiento a usted y su familia, información clara sobre su enfermedad, planificación de decisiones y menos visitas a emergencia.',
+  riesgosFrec:'Efectos de los medicamentos indicados: somnolencia, estreñimiento, náusea o boca seca, que suelen ser leves y manejables.',
+  riesgosGraves:'Reacciones alérgicas o efectos adversos importantes de algún medicamento. Se le explicará cada tratamiento nuevo.',
+  riesgosPac:'',
+  alternativas:'Continuar solo con su médico tratante o el servicio hospitalario correspondiente, sin seguimiento por cuidados paliativos.',
+  cuidados:'Seguir las indicaciones, anotar sus síntomas, avisar de cualquier cambio, guardar los medicamentos (en especial los opioides) fuera del alcance de niños y asistir a los controles.',
+  noHacer:'Los síntomas podrían no controlarse adecuadamente, con mayor sufrimiento para usted y su familia y más necesidad de acudir a emergencia.'},
+ OPIOIDES:{titulo:'Tratamiento del dolor y/o la falta de aire con opioides potentes',tipo:'Terapéutico',
+  que:'Uso de medicamentos opioides potentes (por ejemplo morfina, oxicodona, metadona, fentanilo o hidromorfona) para aliviar el dolor intenso o la sensación de falta de aire.',
+  como:'Por boca, debajo de la piel (vía subcutánea), en parche sobre la piel o por la vena, con dosis que se ajustan poco a poco según su respuesta. Se acompaña de medicamentos para prevenir el estreñimiento y la náusea.',
+  duracion:'Mientras persista el síntoma; la dosis se revisa en cada control.',
+  beneficios:'Alivio del dolor y de la falta de aire, mejor descanso y mejor calidad de vida. Bien indicados y ajustados, no acortan la vida y la adicción es poco frecuente en este contexto.',
+  riesgosFrec:'Estreñimiento, náusea o vómito los primeros días, somnolencia inicial, boca seca, picazón, mareo.',
+  riesgosGraves:'Confusión o alucinaciones, sacudidas musculares, dificultad para orinar, reacción alérgica y, por exceso de dosis, respiración lenta o disminuida.',
+  riesgosPac:'',
+  alternativas:'Analgésicos no opioides, opioides débiles, medicamentos coadyuvantes, medidas no farmacológicas (calor, frío, posición, fisioterapia, apoyo psicológico) y procedimientos para el dolor (bloqueos), según su caso.',
+  cuidados:'No cambiar la dosis por su cuenta; tomar el laxante indicado; no consumir alcohol ni conducir mientras se ajusta la dosis; guardar el medicamento bajo llave y devolver los sobrantes; avisar si hay mucha somnolencia, confusión o respiración lenta.',
+  noHacer:'El dolor o la falta de aire pueden no controlarse, afectando su descanso, su ánimo y su calidad de vida.'},
+ SUBCUTANEA:{titulo:'Colocación de vía subcutánea e hipodermoclisis (administración de medicamentos y líquidos debajo de la piel)',tipo:'Terapéutico',
+  que:'Colocación de una aguja fina o catéter plástico debajo de la piel (abdomen, brazo, muslo o pecho) para administrar medicamentos y/o líquidos cuando no es posible por boca.',
+  como:'Se limpia la piel, se introduce la aguja o catéter y se fija con un apósito. Los medicamentos se aplican por ahí o con un infusor/bomba. Puede hacerse en el domicilio.',
+  duracion:'La colocación toma pocos minutos; el dispositivo se cambia cada varios días o antes si hay molestias.',
+  beneficios:'Permite continuar el tratamiento sin pinchazos repetidos ni necesidad de una vena, y facilita la atención en casa.',
+  riesgosFrec:'Molestia leve al colocar, enrojecimiento, hinchazón o endurecimiento en el sitio.',
+  riesgosGraves:'Infección o absceso en el sitio; acumulación excesiva de líquido (hinchazón, dificultad para respirar) si se administran líquidos.',
+  riesgosPac:'',
+  alternativas:'Vía oral si es posible, vía intravenosa (por la vena), parches transdérmicos o vía rectal, según el medicamento.',
+  cuidados:'Vigilar el sitio a diario, no retirar el apósito, avisar si hay dolor, enrojecimiento, pus, sangrado o salida del catéter.',
+  noHacer:'Podría no ser posible administrar los medicamentos necesarios para controlar los síntomas si usted no puede tragar.'},
+ SEDACION:{titulo:'Sedación paliativa',tipo:'Terapéutico',
+  que:'Es la disminución deliberada del nivel de conciencia mediante medicamentos, en una enfermedad avanzada o terminal, para aliviar uno o más síntomas refractarios, es decir, que no han podido controlarse con otros tratamientos (por ejemplo dolor, falta de aire, delirio/agitación, sangrado masivo o angustia intensa). Su objetivo es aliviar el sufrimiento; no tiene como fin acortar la vida y no es eutanasia.',
+  como:'Se administran medicamentos sedantes (por ejemplo midazolam, levomepromazina o fenobarbital) por vía subcutánea o intravenosa, ajustando la dosis al nivel mínimo necesario para lograr el alivio. Puede ser intermitente o continua, superficial o profunda. Se mantienen la higiene, los cuidados de confort y el acompañamiento de la familia.',
+  duracion:'Variable: puede ser temporal o mantenerse hasta el final de la vida, según la evolución. Se revalora periódicamente.',
+  beneficios:'Alivio del sufrimiento que no ha respondido a otros tratamientos y mayor tranquilidad para el paciente.',
+  riesgosFrec:'Disminución o pérdida de la capacidad de comunicarse con su familia; en la sedación continua profunda es posible que no vuelva a despertar.',
+  riesgosGraves:'Disminución de la respiración, agitación paradójica, aspiración de secreciones. El fallecimiento, cuando ocurre, se debe a la evolución de la enfermedad.',
+  riesgosPac:'',
+  alternativas:'Continuar con otros tratamientos para el síntoma (si aún existieran opciones razonables), sedación intermitente o superficial, o no iniciar la sedación.',
+  cuidados:'El equipo vigilará el confort y ajustará la dosis. La familia puede acompañar, hablarle y tocarle, y pedir una revaloración en cualquier momento.',
+  noHacer:'Persistencia del síntoma refractario y del sufrimiento.'},
+ LET:{titulo:'Adecuación (limitación) del esfuerzo terapéutico',tipo:'Terapéutico',
+  que:'Es la decisión de no iniciar o de retirar tratamientos o procedimientos que, por la situación de su enfermedad, no aportarían un beneficio real y solo prolongarían el proceso de morir o el sufrimiento (obstinación terapéutica). No significa abandono: se mantienen siempre el control de síntomas, los cuidados de confort, la higiene, la alimentación por boca si se desea y el acompañamiento.',
+  como:'Se acuerda con usted (o su representante) y el equipo cuáles medidas no se iniciarán o se retirarán (ver lista abajo). La decisión se registra en la historia clínica y se comunica al equipo.',
+  duracion:'Vigente hasta que usted o su representante la modifiquen o la situación clínica cambie; puede revisarse en cualquier momento.',
+  beneficios:'Evitar procedimientos invasivos sin beneficio, respetar sus valores y deseos, priorizar su comodidad y la presencia de su familia.',
+  riesgosFrec:'La enfermedad seguirá su curso natural.',
+  riesgosGraves:'Ante un paro cardiorrespiratorio u otra complicación grave, no se realizarán las maniobras señaladas y puede producirse el fallecimiento.',
+  riesgosPac:'',
+  alternativas:'Recibir todas las medidas disponibles, incluidas las de soporte vital, aun cuando su beneficio sea muy bajo.',
+  cuidados:'Informar a la familia y a otros servicios de salud sobre esta decisión; conservar una copia en el domicilio.',
+  noHacer:'Podrían aplicarse medidas invasivas que prolonguen el sufrimiento sin beneficio para usted.'},
+ PARACENTESIS:{titulo:'Paracentesis / toracocentesis evacuadora',tipo:'Terapéutico',
+  que:'Extracción con aguja del líquido acumulado en el abdomen (paracentesis) o alrededor del pulmón (toracocentesis), para aliviar la distensión, el dolor o la falta de aire.',
+  como:'Con anestesia local, se introduce una aguja o catéter fino, a veces guiado por ecografía, y se drena el líquido. Puede requerir más de una sesión.',
+  duracion:'Aproximadamente 30 a 90 minutos.',
+  beneficios:'Alivio de la distensión abdominal, del dolor y de la dificultad para respirar.',
+  riesgosFrec:'Dolor o molestia en el sitio, salida de líquido por el punto de punción, mareo.',
+  riesgosGraves:'Sangrado, infección, baja de presión arterial, lesión de intestino (paracentesis) o colapso del pulmón (neumotórax, en toracocentesis).',
+  riesgosPac:'',
+  alternativas:'Diuréticos, catéter de drenaje permanente, manejo solo sintomático (oxígeno, opioides), según el caso.',
+  cuidados:'Reposo las primeras horas, vigilar el sitio de punción, avisar si hay fiebre, dolor intenso, sangrado o falta de aire.',
+  noHacer:'Persistencia o aumento de la distensión y de la falta de aire.'},
+ TRANSFUSION:{titulo:'Transfusión de hemoderivados',tipo:'Terapéutico',
+  que:'Administración por la vena de sangre o sus componentes (glóbulos rojos, plaquetas, plasma) de donantes.',
+  como:'Por una vía venosa, en un establecimiento de salud, con controles de signos vitales antes, durante y después.',
+  duracion:'De 1 a 4 horas por unidad.',
+  beneficios:'Mejorar el cansancio y la falta de aire por anemia, o controlar un sangrado.',
+  riesgosFrec:'Fiebre, escalofríos, picazón o ronchas.',
+  riesgosGraves:'Reacción alérgica grave, reacción por incompatibilidad, sobrecarga de líquidos, lesión pulmonar y, muy raramente, transmisión de infecciones.',
+  riesgosPac:'',
+  alternativas:'Tratamiento con hierro u otros medicamentos, manejo sintomático o no transfundir.',
+  cuidados:'Avisar de inmediato si presenta fiebre, dificultad para respirar, dolor de pecho o ronchas.',
+  noHacer:'Persistencia de la anemia o del sangrado y de sus síntomas.'},
+ RENUNCIA:{titulo:'Renuncia a recibir información y designación de persona para recibirla',tipo:'Otro',renuncia:true},
+ OTRO:{titulo:'',tipo:'Terapéutico',que:'',como:'',duracion:'',beneficios:'',riesgosFrec:'',riesgosGraves:'',riesgosPac:'',alternativas:'',cuidados:'',noHacer:''}
+};
+const CI_NOMBRE={INGRESO_CP:'Atención integral en cuidados paliativos',OPIOIDES:'Opioides potentes',SUBCUTANEA:'Vía subcutánea / hipodermoclisis',SEDACION:'Sedación paliativa',LET:'Adecuación del esfuerzo terapéutico',PARACENTESIS:'Paracentesis / toracocentesis',TRANSFUSION:'Transfusión',RENUNCIA:'Renuncia a información (paciente terminal)',OTRO:'Otro procedimiento (texto libre)'};
+
+async function tabCI(){
+  const cs=await API.list('consentimientos',{paciente_id:PAC.id},'fecha',false);
+  $('#tab').innerHTML=`<div class="card"><div class="flex space"><h2>Consentimiento informado · SNS-MSP/HCU-form. 024 (AM 5316)</h2></div>
+  <p class="muted">El profesional tratante informa verbalmente, en lenguaje sencillo, y luego el paciente lee el documento. Pida al paciente que explique con sus palabras lo que entendió. Firmar no puede ser condición para recibir atención.</p>
+  <div class="row"><div><label>Nuevo consentimiento</label><select id="ciSel"><option value="">Seleccione el procedimiento…</option>${Object.entries(CI_NOMBRE).map(([k,l])=>`<option value="${k}">${l}</option>`).join('')}</select></div><div style="flex:0"><label>&nbsp;</label><button class="btn" onclick="$('#ciSel').value&&formCI($('#ciSel').value)">Crear</button></div></div></div>
+  <div class="card"><h2>Registrados</h2><table><tr><th>Fecha</th><th>Procedimiento</th><th>Decisión</th><th>Firmante</th><th></th></tr>
+  ${cs.map(c=>`<tr><td>${fmtF(c.fecha)}</td><td>${h(c.titulo)}</td><td>${c.revocado?`<span class="pill bad">Revocado ${fmtF(c.revocacion?.fecha)}</span>`:c.decision==='Acepta'?'<span class="pill ok">Acepta</span>':c.decision==='Negativa'?'<span class="pill warn">Negativa</span>':'<span class="pill">Renuncia a información</span>'}</td><td>${h(c.firmante?.tipo)}${c.firmante?.tipo==='Representante'?': '+h(c.firmante.rep_nombre):''}</td>
+  <td class="right"><button class="btn sec sm" onclick="imprimirCI('${c.id}')">Imprimir</button> ${!c.revocado&&c.decision==='Acepta'?`<button class="btn sec sm" onclick="formRevocar('${c.id}')">Revocar</button>`:''}</td></tr>`).join('')||'<tr><td colspan=5 class="muted">Sin consentimientos registrados</td></tr>'}</table></div><div id="ciForm"></div>`;
+}
+function camposFirmante(){
+  return `<div class="sec-h">FIRMANTE</div>
+  <label class="chk"><input type="radio" name="f_tipo" value="Paciente" checked onchange="$('#repBox').style.display='none'">El paciente (capaz de decidir)</label>
+  <label class="chk"><input type="radio" name="f_tipo" value="Representante" onchange="$('#repBox').style.display='block'">Representante legal / familiar (paciente sin capacidad, menor de edad)</label>
+  <div id="repBox" style="display:none;margin-top:8px"><div class="row"><div><label>Nombre del representante</label><input name="rep_nombre"></div><div><label>Cédula</label><input name="rep_cedula"></div><div><label>Parentesco / relación</label><input name="rep_parentesco"></div><div><label>Teléfono</label><input name="rep_telefono"></div></div><p></p>
+  <label>Motivo por el que el paciente no firma (valoración de capacidad)</label><input name="rep_motivo" placeholder="Ej.: deterioro cognitivo severo (Pfeiffer 9 errores), sedación, inconsciencia, menor de edad…">
+  <p class="muted">Aunque firme un representante, se debe informar al paciente de acuerdo con su capacidad de comprensión. Si no hay representante definido o existe conflicto, el profesional decide según su criterio clínico y el mejor interés del paciente; puede consultarse a un Comité de Ética Asistencial (CEAS).</p></div>
+  <p><label class="chk"><input type="checkbox" name="huella">Firma con huella digital (persona que no sabe leer ni escribir)</label>
+  <label class="chk"><input type="checkbox" name="interprete">Se informó en su lengua materna / con intérprete</label></p>
+  <div class="row"><div><label>Intérprete (si aplica)</label><input name="interprete_nombre"></div><div><label>Testigo (obligatorio si el paciente se niega y no quiere firmar)</label><input name="testigo_nombre"></div><div><label>Cédula del testigo</label><input name="testigo_cedula"></div></div>`;
+}
+function formCI(k){
+  const t=CI_PLANTILLAS[k];const ta=(n,l,v,ph='')=>`<label>${l}</label><textarea name="${n}" placeholder="${h(ph)}">${h(v)}</textarea><p></p>`;
+  let body;
+  if(t.renuncia){
+    body=`<div class="notice">Según el AM 5316, el paciente en fase terminal puede renunciar por escrito a recibir información sobre su caso y designar a otra(s) persona(s) para que la reciban. Esta renuncia no impide que reciba la atención ni que se le informe si luego lo solicita.</div><p></p>
+    <label>Información a la que renuncia</label><select name="alcance"><option>Diagnóstico y pronóstico</option><option>Solo pronóstico</option><option>Toda la información sobre su enfermedad</option></select><p></p>
+    <div class="row"><div><label>Persona designada para recibir la información</label><input name="des_nombre"></div><div><label>Cédula</label><input name="des_cedula"></div><div><label>Parentesco</label><input name="des_parentesco"></div><div><label>Teléfono</label><input name="des_telefono"></div></div><p></p>
+    <label class="chk"><input type="checkbox" name="des_decidir">La persona designada también podrá tomar decisiones sobre tratamientos en mi nombre</label>`;
+  } else {
+    body=`<div class="row"><div style="flex:3"><label>Título del procedimiento *</label><input name="titulo" value="${h(t.titulo)}"></div><div><label>Tipo</label><select name="tipo">${['Terapéutico','Diagnóstico','Diagnóstico y terapéutico'].map(o=>`<option ${o===t.tipo?'selected':''}>${o}</option>`).join('')}</select></div></div>
+    <div class="sec-h">B. DESCRIPCIÓN DEL PROCEDIMIENTO</div>${ta('que','¿En qué consiste?',t.que)}${ta('como','¿Cómo se realiza?',t.como)}${ta('duracion','Duración aproximada',t.duracion)}
+    ${k==='LET'?`<label>Medidas que NO se iniciarán o se RETIRARÁN</label><table>${LET_MEDIDAS.map((m,i)=>`<tr><td>${m}</td><td style="width:280px"><select name="let_${i}"><option value="">— Se mantiene / no aplica</option><option>No iniciar</option><option>Retirar</option></select></td></tr>`).join('')}</table><p></p><label>Otras medidas / precisiones</label><input name="let_otras"><p></p>`:''}
+    <div class="sec-h">C. BENEFICIOS Y RIESGOS</div>${ta('beneficios','Beneficios',t.beneficios)}${ta('riesgosFrec','Riesgos frecuentes (poco graves)',t.riesgosFrec)}${ta('riesgosGraves','Riesgos poco frecuentes (graves)',t.riesgosGraves)}${ta('riesgosPac','Riesgos específicos relacionados con la condición del paciente',t.riesgosPac,'Ej.: por su insuficiencia renal, mayor riesgo de acumulación del medicamento…')}
+    <div class="sec-h">D. ALTERNATIVAS</div>${ta('alternativas','Alternativas al procedimiento',t.alternativas)}
+    <div class="sec-h">E. CUIDADOS POSTERIORES</div>${ta('cuidados','Manejo posterior y responsabilidades del paciente y cuidador',t.cuidados)}
+    <div class="sec-h">F. CONSECUENCIAS POSIBLES SI NO SE REALIZA</div>${ta('noHacer','',t.noHacer)}
+    <div class="sec-h">G / H. DECISIÓN</div>
+    <label class="chk"><input type="radio" name="decision" value="Acepta" checked>Acepta (sección G: declaración de consentimiento)</label>
+    <label class="chk"><input type="radio" name="decision" value="Negativa">No acepta (sección H: negativa)</label>`;
+  }
+  $('#ciForm').innerHTML=`<div class="card" id="fci"><h2>${h(CI_NOMBRE[k])}</h2><p class="muted">Revise y adapte el texto a este paciente. Use lenguaje sencillo y evite listas largas de riesgos muy raros.</p>
+  <div class="row"><div><label>Tipo de atención</label><select name="atencion"><option>Ambulatoria (consulta)</option><option>Domiciliaria</option><option>Hospitalización</option></select></div><div><label>Servicio</label><input name="servicio" value="Cuidados Paliativos"></div></div>
+  ${body}${camposFirmante()}<p></p>
+  <div class="flex"><button class="btn" onclick="guardarCI('${k}')">Guardar e imprimir para firmas</button><button class="btn sec" onclick="$('#ciForm').innerHTML=''">Cancelar</button></div></div>`;
+  $('#ciForm').scrollIntoView({behavior:'smooth'});
+}
+async function guardarCI(k){
+  const f=formData($('#fci'));const t=CI_PLANTILLAS[k];
+  const firmante={tipo:f.f_tipo,rep_nombre:f.rep_nombre,rep_cedula:f.rep_cedula,rep_parentesco:f.rep_parentesco,rep_telefono:f.rep_telefono,rep_motivo:f.rep_motivo,huella:f.huella,interprete:f.interprete,interprete_nombre:f.interprete_nombre,testigo_nombre:f.testigo_nombre,testigo_cedula:f.testigo_cedula};
+  if(firmante.tipo==='Representante'&&!firmante.rep_nombre)return toast('Indique el nombre del representante');
+  if(!PERFIL.nombres||!PERFIL.codigo_msp)return toast('Complete su nombre y código MSP en "Mi perfil"');
+  ['f_tipo','rep_nombre','rep_cedula','rep_parentesco','rep_telefono','rep_motivo','huella','interprete','interprete_nombre','testigo_nombre','testigo_cedula'].forEach(x=>delete f[x]);
+  let decision, titulo;
+  if(t.renuncia){decision='Renuncia a información';titulo=t.titulo;if(!f.des_nombre)return toast('Indique la persona designada');}
+  else{decision=f.decision;titulo=f.titulo;delete f.decision;if(!titulo)return toast('Escriba el título del procedimiento');
+    if(k==='LET'){f.let_medidas=LET_MEDIDAS.map((m,i)=>({medida:m,accion:f['let_'+i]})).filter(x=>x.accion);LET_MEDIDAS.forEach((_,i)=>delete f['let_'+i]);}
+    if(decision==='Negativa'&&firmante.tipo==='Paciente'&&!await ask('Negativa registrada. Si el paciente no desea firmar, se requiere la firma de un testigo. ¿Continuar?'))return;}
+  f.profesional={nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp,establecimiento:PERFIL.establecimiento};
+  const r=await safe(()=>API.insert('consentimientos',{paciente_id:PAC.id,fecha:new Date().toISOString(),plantilla:k,titulo,contenido:f,decision,firmante}));
+  if(r){toast('Consentimiento registrado');await tabCI();imprimirCI(r.id);}
+}
+function formRevocar(id){
+  $('#ciForm').innerHTML=`<div class="card" id="frev"><h2>I. Revocatoria del consentimiento</h2>
+  <p>El paciente (o su representante) puede revocar el consentimiento en cualquier momento, sin expresar el motivo y sin que ello afecte su atención.</p>
+  <div class="row"><div><label>Quién revoca</label><select name="quien"><option>Paciente</option><option>Representante</option></select></div><div><label>Nombre</label><input name="nombre" value="${h(PAC.nombres+' '+PAC.apellidos)}"></div><div><label>Cédula</label><input name="cedula" value="${h(PAC.cedula)}"></div></div><p></p>
+  <label>Observaciones (opcional)</label><input name="obs"><p></p>
+  <label class="chk"><input type="checkbox" name="huella">Firma con huella digital</label><p></p>
+  <div class="flex"><button class="btn" onclick="guardarRevocacion('${id}')">Registrar revocatoria</button><button class="btn sec" onclick="$('#ciForm').innerHTML=''">Cancelar</button></div></div>`;
+  $('#ciForm').scrollIntoView({behavior:'smooth'});
+}
+async function guardarRevocacion(id){
+  const f=formData($('#frev'));if(!await ask('¿Registrar la revocatoria? Quedará en la historia clínica y no podrá deshacerse.'))return;
+  const rev={...f,fecha:new Date().toISOString(),recibe:{nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp}};
+  const r=await safe(()=>API.update('consentimientos',id,{revocado:true,revocacion:rev}));
+  if(r){const c=await API.get('consentimientos',id);
+    await safe(()=>API.insert('evoluciones',{paciente_id:PAC.id,fecha:rev.fecha,modalidad:'Addendum / corrección',nota:`REVOCATORIA DE CONSENTIMIENTO INFORMADO: "${c.titulo}" (otorgado el ${fmtF(c.fecha)}). Revoca: ${f.quien} — ${f.nombre}. ${f.obs||''}`,indicaciones:''}));
+    toast('Revocatoria registrada y anotada en evoluciones');await tabCI();imprimirCI(id);}
+}
+function imprimirCI(id){API.get('consentimientos',id).then(c=>{
+  const p=PAC,d=c.contenido||{},f=c.firmante||{},pr=d.profesional||{};
+  const fila=(l,v)=>`<tr><th style="width:28%">${l}</th><td style="white-space:pre-wrap">${h(v)}</td></tr>`;
+  const firmaPac=`<td style="height:60px;vertical-align:bottom">${f.tipo==='Paciente'?`${h(p.nombres)} ${h(p.apellidos)}<br>C.I. ${h(p.cedula)}`:`${h(f.rep_nombre)}<br>C.I. ${h(f.rep_cedula)} · ${h(f.rep_parentesco)} · Tel. ${h(f.rep_telefono)}`}<br><b>Firma ${f.tipo==='Paciente'?'del paciente':'del representante legal'}</b></td><td style="width:90px;vertical-align:bottom;text-align:center">${f.huella?'<br><br><br>Huella':''}</td>`;
+  const firmaProf=`<td style="height:60px;vertical-align:bottom">${h(pr.nombres)}<br>Código MSP ${h(pr.codigo_msp)}<br><b>Firma, sello y código del profesional</b></td>`;
+  const testigo=f.testigo_nombre?`<tr><td colspan=3 style="height:50px;vertical-align:bottom">${h(f.testigo_nombre)} · C.I. ${h(f.testigo_cedula)}<br><b>Firma del testigo</b></td></tr>`:'';
+  let cuerpo;
+  if(c.decision==='Renuncia a información'){
+    cuerpo=`<div class="ph">RENUNCIA A RECIBIR INFORMACIÓN Y DESIGNACIÓN DE PERSONA</div><div class="txt" style="font-size:10.5px">Yo, ${h(p.nombres)} ${h(p.apellidos)}, con C.I. ${h(p.cedula)}, en pleno uso de mis facultades, manifiesto de forma libre y voluntaria que <b>no deseo recibir información sobre: ${h(d.alcance)}</b> de mi enfermedad, y designo para recibirla a:
+${h(d.des_nombre)}, C.I. ${h(d.des_cedula)}, ${h(d.des_parentesco)}, teléfono ${h(d.des_telefono)}.
+${d.des_decidir?'Autorizo además a esta persona a tomar decisiones sobre mis tratamientos en mi nombre.':'Esta persona no está autorizada a tomar decisiones en mi nombre; las decisiones sobre mis tratamientos se me consultarán.'}
+Sé que esta renuncia no afecta mi derecho a recibir atención, y que puedo dejarla sin efecto y pedir la información en cualquier momento.</div>
+<table><tr>${firmaPac}${firmaProf}</tr>${testigo}</table>`;
+  } else {
+    const letT=d.let_medidas?.length?`<tr><th>Medidas acordadas</th><td>${d.let_medidas.map(m=>`${h(m.medida)}: <b>${h(m.accion)}</b>`).join('<br>')}${d.let_otras?'<br>'+h(d.let_otras):''}<br><i>Se mantienen siempre: control de síntomas, cuidados de confort, higiene y acompañamiento.</i></td></tr>`:'';
+    cuerpo=`<div class="ph">B. DESCRIPCIÓN DEL PROCEDIMIENTO</div><table>${fila('Nombre / tipo',`${c.titulo} — ${d.tipo||''}`)}${fila('¿En qué consiste?',d.que)}${fila('¿Cómo se realiza?',d.como)}${fila('Duración aproximada',d.duracion)}${letT}<tr><th>Gráfico</th><td style="height:40px"></td></tr></table>
+  <div class="ph">C. BENEFICIOS Y RIESGOS</div><table>${fila('Beneficios',d.beneficios)}${fila('Riesgos frecuentes (poco graves)',d.riesgosFrec)}${fila('Riesgos poco frecuentes (graves)',d.riesgosGraves)}${fila('Riesgos específicos del paciente',d.riesgosPac||'Ninguno adicional identificado')}</table>
+  <div class="ph">D. ALTERNATIVAS</div><div class="txt">${h(d.alternativas)}</div>
+  <div class="ph">E. CUIDADOS POSTERIORES AL PROCEDIMIENTO</div><div class="txt">${h(d.cuidados)}</div>
+  <div class="ph">F. CONSECUENCIAS POSIBLES SI NO SE REALIZA EL PROCEDIMIENTO</div><div class="txt">${h(d.noHacer)}</div>
+  ${c.decision==='Acepta'?`<div class="ph">G. DECLARACIÓN DE CONSENTIMIENTO INFORMADO</div><div class="txt" style="font-size:10px">He facilitado la información completa que conozco y me ha sido solicitada sobre mis antecedentes. He comprendido la información recibida, que me fue explicada verbalmente en un lenguaje claro y sencillo, y he podido formular todas las preguntas que he considerado oportunas, las cuales me fueron respondidas. Conozco que en cualquier momento y sin necesidad de dar ninguna explicación puedo revocar este consentimiento, sin que ello afecte mi atención. Por lo tanto, de forma libre y voluntaria, <b>doy mi consentimiento</b> para que se me realice el procedimiento descrito.${f.tipo==='Representante'?`\nFirma el representante porque: ${h(f.rep_motivo)}`:''}${f.interprete?`\nInformación brindada en lengua materna / con intérprete: ${h(f.interprete_nombre)}`:''}</div>
+  <table><tr><td colspan=3>Fecha: ${fmtF(c.fecha)} &nbsp;&nbsp; Hora: ${fmtH(c.fecha)}</td></tr><tr>${firmaPac}${firmaProf}</tr></table>`
+  :`<div class="ph">H. NEGATIVA DEL CONSENTIMIENTO INFORMADO</div><div class="txt" style="font-size:10px">Una vez que he entendido el procedimiento propuesto, sus beneficios, riesgos, alternativas y las consecuencias posibles de no realizarlo, <b>no acepto</b> que se me realice, y asumo la responsabilidad de esta decisión, liberando al profesional y al establecimiento de salud de las consecuencias que de ella se deriven. Sé que puedo cambiar de opinión y que se me seguirá brindando la atención y los cuidados paliativos disponibles.${f.tipo==='Representante'?`\nFirma el representante porque: ${h(f.rep_motivo)}`:''}</div>
+  <table><tr><td colspan=3>Fecha: ${fmtF(c.fecha)}</td></tr><tr>${firmaPac}${firmaProf}</tr>${testigo||`<tr><td colspan=3 style="height:50px;vertical-align:bottom">Nombre y C.I.: ______________________<br><b>Firma del testigo (si el paciente no desea firmar)</b></td></tr>`}</table>`}
+  <div class="ph">I. REVOCATORIA DEL CONSENTIMIENTO INFORMADO</div>
+  ${c.revocado?`<div class="txt" style="font-size:10px">De forma libre y voluntaria, revoco el consentimiento informado otorgado y no deseo continuar con el procedimiento descrito, que doy por finalizado a partir de la fecha: <b>${fmtF(c.revocacion.fecha)}</b>. ${h(c.revocacion.obs)}</div><table><tr><td style="height:55px;vertical-align:bottom">${h(c.revocacion.nombre)} · C.I. ${h(c.revocacion.cedula)} (${h(c.revocacion.quien)})<br><b>Firma</b></td><td style="width:90px;vertical-align:bottom;text-align:center">${c.revocacion.huella?'Huella':''}</td><td style="vertical-align:bottom">${h(c.revocacion.recibe?.nombres)} · Cód. MSP ${h(c.revocacion.recibe?.codigo_msp)}<br><b>Profesional que recibe la revocatoria</b></td></tr></table>`
+  :`<div class="txt" style="font-size:10px">De forma libre y voluntaria, revoco el consentimiento informado otorgado y no deseo continuar con el procedimiento descrito, que doy por finalizado a partir de la fecha: ____/____/______</div><table><tr><td style="height:50px;vertical-align:bottom">Nombre, C.I. y firma del paciente o representante</td><td style="width:90px;vertical-align:bottom;text-align:center">Huella</td><td style="vertical-align:bottom">Nombre, firma, sello y código del profesional que recibe</td></tr></table>`}`;
+  }
+  imprimir(`<div class="pf">
+  <div class="hdr"><div><b>${h(pr.establecimiento||PERFIL.establecimiento||'')}</b><br>Servicio: ${h(d.servicio)}</div><div style="text-align:right"><b>CONSENTIMIENTO INFORMADO</b><br>SNS-MSP/HCU-form. 024 · AM 5316</div></div>
+  <div class="ph">A. DATOS GENERALES</div>
+  <table><tr><th>Procedimiento</th><td colspan=3><b>${h(c.titulo)}</b></td></tr><tr><th>Paciente</th><td>${h(p.apellidos)} ${h(p.nombres)}</td><th>C.I. / Nº HCU</th><td>${h(p.cedula)} / ${h(p.num_hc)}</td></tr>
+  <tr><th>Fecha y hora</th><td>${fmtF(c.fecha)} ${fmtH(c.fecha)}</td><th>Tipo de atención</th><td>${h(d.atencion)}</td></tr></table>
+  ${cuerpo}
+  <div class="foot"><span>Adaptado a cuidados paliativos según el Modelo de Gestión de Aplicación del Consentimiento Informado (AM 5316) · Revisar cada 2 años</span><span>${h(c.id).slice(0,8)}</span></div></div>`);
+});}
+
+/* ===================== Órdenes: laboratorio, imagen y receta ===================== */
+const LAB_CATALOGO={
+ 'Hematología':['Biometría hemática completa','Reticulocitos','Velocidad de sedimentación globular','Frotis de sangre periférica','Tipificación (grupo y factor Rh)','Pruebas cruzadas'],
+ 'Química sanguínea':['Glucosa','Urea','Creatinina','Tasa de filtración glomerular estimada','Ácido úrico','Proteínas totales','Albúmina','Prealbúmina','Colesterol total','Colesterol HDL','Colesterol LDL','Triglicéridos','Creatina quinasa (CK)','Lactato deshidrogenasa (LDH)','Amonio','Proteína C reactiva (PCR)','Procalcitonina'],
+ 'Electrolitos y minerales':['Sodio','Potasio','Cloro','Calcio total','Calcio iónico','Magnesio','Fósforo'],
+ 'Función hepática':['TGO (AST)','TGP (ALT)','Gamma glutamil transferasa (GGT)','Fosfatasa alcalina','Bilirrubina total y fraccionada'],
+ 'Coagulación':['Tiempo de protrombina (TP) / INR','Tiempo de tromboplastina parcial (TTP)','Fibrinógeno','Dímero D'],
+ 'Hierro y vitaminas':['Ferritina','Hierro sérico','Transferrina / saturación','Vitamina B12','Ácido fólico','Vitamina D (25-OH)'],
+ 'Endocrino':['TSH','T4 libre','Cortisol basal','Hormona paratiroidea (PTH)','Hemoglobina glicosilada (HbA1c)'],
+ 'Orina':['Elemental y microscópico de orina (EMO)','Cociente albúmina/creatinina en orina (primera micción)','Urocultivo y antibiograma','Test de embarazo (β-hCG)'],
+ 'Serologías':['Serología hepatitis B (HBsAg, anti-HBc, anti-HBs)','Serología hepatitis C (anti-VHC)','Serología VIH (con consentimiento)','Serología sífilis (VDRL / RPR)','Serología rubéola (IgG)','Serología Chagas (si procede de zona endémica)','PCR Chlamydia trachomatis y gonococo (orina / exudado)','Prueba treponémica confirmatoria (FTA-abs / TPHA)','Serología toxoplasmosis (IgG / IgM)','Serologías STORCH','Carga viral de hepatitis B (ADN VHB)','HBeAg','Coombs indirecto'],
+ 'Obstetricia':['Prueba de tolerancia oral a la glucosa 75 g (PTOG)','Proteinuria con tira reactiva','Relación proteína/creatinina en orina al azar','Proteinuria de 24 horas','Cultivo vagino-rectal para estreptococo grupo B'],
+ 'Neonatal y niñez':['Tamizaje metabólico neonatal (prueba del talón)','Hemoglobina / hematocrito (corregir por altitud)','VDRL / RPR cuantitativo del recién nacido en suero (no de cordón)','VDRL y citoquímico de líquido cefalorraquídeo','PCR ARN/ADN-VIH (carga viral) del lactante','HBsAg del lactante','Anti-HBs del lactante','Parasitológico directo para T. cruzi (microhematocrito)','PCR para Trypanosoma cruzi'],
+ 'Microbiología':['Hemocultivos (2 muestras)','Cultivo de secreción de herida / úlcera','Cultivo de esputo','Coprocultivo','Coproparasitario','Toxina de Clostridioides difficile'],
+ 'Líquidos (ascítico / pleural)':['Citoquímico de líquido','Citológico de líquido','Cultivo de líquido','Gram de líquido','Proteínas y LDH en líquido (con séricas)','Glucosa en líquido'],
+ 'Gasometría':['Gasometría arterial','Gasometría venosa','Lactato']
+};
+const PERF_PAL={
+ 'Perfil básico de seguimiento paliativo':['Biometría hemática completa','Glucosa','Urea','Creatinina','Tasa de filtración glomerular estimada','Sodio','Potasio','Cloro','Calcio total','Albúmina'],
+ 'Función renal (ajuste de opioides y fármacos)':['Urea','Creatinina','Tasa de filtración glomerular estimada','Sodio','Potasio','Elemental y microscópico de orina (EMO)'],
+ 'Sospecha de hipercalcemia':['Calcio total','Calcio iónico','Albúmina','Fósforo','Magnesio','Hormona paratiroidea (PTH)','Creatinina','Urea'],
+ 'Delirium / alteración del estado de conciencia':['Biometría hemática completa','Glucosa','Sodio','Potasio','Calcio total','Magnesio','Urea','Creatinina','TGO (AST)','TGP (ALT)','Bilirrubina total y fraccionada','Amonio','Proteína C reactiva (PCR)','TSH','Elemental y microscópico de orina (EMO)','Urocultivo y antibiograma'],
+ 'Función hepática':['TGO (AST)','TGP (ALT)','Gamma glutamil transferasa (GGT)','Fosfatasa alcalina','Bilirrubina total y fraccionada','Albúmina','Tiempo de protrombina (TP) / INR'],
+ 'Anemia / sangrado':['Biometría hemática completa','Reticulocitos','Ferritina','Hierro sérico','Transferrina / saturación','Vitamina B12','Ácido fólico','Tiempo de protrombina (TP) / INR','Tiempo de tromboplastina parcial (TTP)','Fibrinógeno','Tipificación (grupo y factor Rh)'],
+ 'Pretransfusional':['Biometría hemática completa','Tipificación (grupo y factor Rh)','Pruebas cruzadas'],
+ 'Sospecha de infección / sepsis':['Biometría hemática completa','Proteína C reactiva (PCR)','Procalcitonina','Lactato','Hemocultivos (2 muestras)','Elemental y microscópico de orina (EMO)','Urocultivo y antibiograma','Creatinina','Urea'],
+ 'Valoración nutricional':['Albúmina','Prealbúmina','Proteínas totales','Colesterol total','Biometría hemática completa','Magnesio','Fósforo','Vitamina D (25-OH)'],
+ 'Coagulación (antes de procedimiento)':['Biometría hemática completa','Tiempo de protrombina (TP) / INR','Tiempo de tromboplastina parcial (TTP)','Fibrinógeno'],
+ 'Estudio de líquido ascítico / pleural':['Citoquímico de líquido','Citológico de líquido','Cultivo de líquido','Gram de líquido','Proteínas y LDH en líquido (con séricas)','Glucosa en líquido','Proteínas totales','Lactato deshidrogenasa (LDH)','Glucosa'],
+ 'Tiroides':['TSH','T4 libre']
+};
+const PERF_MFYC={
+ 'Estudio básico de salud (adulto asintomático; repetir c/5 años si normal)':['Biometría hemática completa','Glucosa','Colesterol total','Creatinina','TGP (ALT)'],
+ 'HTA: estudio inicial / control anual':['Glucosa','Creatinina','Tasa de filtración glomerular estimada','Sodio','Potasio','Colesterol total','Colesterol HDL','Colesterol LDL','Triglicéridos','Ácido úrico','Elemental y microscópico de orina (EMO)','Cociente albúmina/creatinina en orina (primera micción)'],
+ 'Dislipemia: estudio inicial (descartar causas secundarias)':['Colesterol total','Colesterol HDL','Colesterol LDL','Triglicéridos','Glucosa','Creatinina','TGP (ALT)','TSH'],
+ 'Dislipemia: seguimiento anual':['Colesterol total','Colesterol HDL','Colesterol LDL','Triglicéridos'],
+ 'Cribado de diabetes (grupos de riesgo)':['Glucosa','Hemoglobina glicosilada (HbA1c)'],
+ 'Diabetes tipo 2: control (HbA1c semestral; resto anual)':['Glucosa','Hemoglobina glicosilada (HbA1c)','Colesterol total','Colesterol HDL','Colesterol LDL','Triglicéridos','Creatinina','Tasa de filtración glomerular estimada','Potasio','Cociente albúmina/creatinina en orina (primera micción)'],
+ 'Enfermedad renal crónica: seguimiento':['Creatinina','Tasa de filtración glomerular estimada','Cociente albúmina/creatinina en orina (primera micción)','Sodio','Potasio','Biometría hemática completa','Calcio total','Fósforo','Hormona paratiroidea (PTH)','Elemental y microscópico de orina (EMO)'],
+ 'Hipotiroidismo: control':['TSH','T4 libre'],
+ 'Anticoagulantes orales directos (ACOD): seguimiento':['Biometría hemática completa','Creatinina','Tasa de filtración glomerular estimada','TGP (ALT)'],
+ 'Anticoagulación con antivitamina K: control':['Tiempo de protrombina (TP) / INR'],
+ 'Anemia ferropénica':['Biometría hemática completa','Ferritina','Hierro sérico','Transferrina / saturación'],
+ 'Hígado graso / alteración de enzimas hepáticas (incluye datos para FIB-4)':['Biometría hemática completa','TGO (AST)','TGP (ALT)','Gamma glutamil transferasa (GGT)','Fosfatasa alcalina','Bilirrubina total y fraccionada','Albúmina','Glucosa','Colesterol total','Triglicéridos','Serología hepatitis B (HBsAg, anti-HBc, anti-HBs)','Serología hepatitis C (anti-VHC)'],
+ 'Persona migrante: acogida':['Biometría hemática completa','Ferritina','Hierro sérico','Creatinina','TGO (AST)','TGP (ALT)','Elemental y microscópico de orina (EMO)','Serología hepatitis B (HBsAg, anti-HBc, anti-HBs)','Serología hepatitis C (anti-VHC)','Serología VIH (con consentimiento)','Serología sífilis (VDRL / RPR)','Coproparasitario'],
+ 'Cribado de infecciones de transmisión sexual':['Serología VIH (con consentimiento)','Serología sífilis (VDRL / RPR)','Serología hepatitis B (HBsAg, anti-HBc, anti-HBs)','Serología hepatitis C (anti-VHC)','PCR Chlamydia trachomatis y gonococo (orina / exudado)'],
+ 'Preoperatorio (solo si la cirugía o el riesgo lo indican)':['Biometría hemática completa','Tiempo de protrombina (TP) / INR','Tiempo de tromboplastina parcial (TTP)','Glucosa','Creatinina','Sodio','Potasio']
+};
+const PERF_OBS={
+ 'Control prenatal: primer control':['Tipificación (grupo y factor Rh)','Coombs indirecto','Biometría hemática completa','Glucosa','Serología sífilis (VDRL / RPR)','Serología VIH (con consentimiento)','Serología hepatitis B (HBsAg, anti-HBc, anti-HBs)','Elemental y microscópico de orina (EMO)','Urocultivo y antibiograma'],
+ 'Control prenatal: según riesgo (rubéola, toxoplasmosis, Chagas, hepatitis C)':['Serología rubéola (IgG)','Serología toxoplasmosis (IgG / IgM)','Serología Chagas (si procede de zona endémica)','Serología hepatitis C (anti-VHC)'],
+ 'Control prenatal: 24–28 semanas':['Prueba de tolerancia oral a la glucosa 75 g (PTOG)','Serología VIH (con consentimiento)','Hemoglobina / hematocrito (corregir por altitud)','Proteinuria con tira reactiva','Coombs indirecto'],
+ 'Control prenatal: tercer trimestre':['Hemoglobina / hematocrito (corregir por altitud)','Serología sífilis (VDRL / RPR)','Proteinuria con tira reactiva','Cultivo vagino-rectal para estreptococo grupo B'],
+ 'Sífilis reactiva: confirmación':['Prueba treponémica confirmatoria (FTA-abs / TPHA)','Serología VIH (con consentimiento)'],
+ 'Preeclampsia / síndrome HELLP: evaluación':['Biometría hemática completa','Frotis de sangre periférica','Tiempo de protrombina (TP) / INR','Tiempo de tromboplastina parcial (TTP)','Fibrinógeno','Creatinina','Urea','Ácido úrico','Bilirrubina total y fraccionada','TGO (AST)','TGP (ALT)','Lactato deshidrogenasa (LDH)','Relación proteína/creatinina en orina al azar'],
+ 'Preeclampsia sin criterios de gravedad: control semanal':['Biometría hemática completa','Creatinina','TGO (AST)','TGP (ALT)'],
+ 'Diabetes en el embarazo: tamizaje':['Glucosa','Prueba de tolerancia oral a la glucosa 75 g (PTOG)'],
+ 'Gestante con HBsAg positivo: evaluación (Protocolo hepatitis B y C, MSP 2023)':['Carga viral de hepatitis B (ADN VHB)','HBeAg','TGO (AST)','TGP (ALT)']
+};
+const PERF_PED={
+ 'Recién nacido: tamizaje metabólico neonatal (días 4 a 28)':['Tamizaje metabólico neonatal (prueba del talón)'],
+ 'Recién nacido: tipificación sanguínea':['Tipificación (grupo y factor Rh)'],
+ 'Niñez: tamizaje de anemia (según criterio clínico)':['Hemoglobina / hematocrito (corregir por altitud)'],
+ 'Niñez: estudio de anemia':['Biometría hemática completa','Reticulocitos','Ferritina','Frotis de sangre periférica','Coproparasitario'],
+ 'Niñez: parasitosis intestinal':['Coproparasitario','Biometría hemática completa'],
+ 'Niñez: sospecha de infección urinaria':['Elemental y microscópico de orina (EMO)','Urocultivo y antibiograma']
+};
+const PERF_ETMI={
+ 'RN expuesto a VIH: 0–72 horas (GPC VIH MSP 2019)':['PCR ARN/ADN-VIH (carga viral) del lactante','Biometría hemática completa','TGO (AST)','TGP (ALT)','Serología VIH (con consentimiento)','Serologías STORCH'],
+ 'Lactante expuesto a VIH: 6 semanas (o 14–28 días si alto riesgo) (GPC VIH MSP 2019)':['PCR ARN/ADN-VIH (carga viral) del lactante','Biometría hemática completa','TGO (AST)','TGP (ALT)'],
+ 'Lactante expuesto a VIH: 4 meses (GPC VIH MSP 2019)':['PCR ARN/ADN-VIH (carga viral) del lactante','Biometría hemática completa'],
+ 'Niño expuesto a VIH: serología a los 18 meses (GPC VIH MSP 2019)':['Serología VIH (con consentimiento)'],
+ 'RN hijo de madre con sífilis: evaluación (guía PTMI VIH y sífilis, MSP)':['VDRL / RPR cuantitativo del recién nacido en suero (no de cordón)','Prueba treponémica confirmatoria (FTA-abs / TPHA)','VDRL y citoquímico de líquido cefalorraquídeo'],
+ 'Lactante seropositivo para sífilis: control a 1, 2, 3, 6 y 12 meses (guía PTMI, MSP)':['VDRL / RPR cuantitativo del recién nacido en suero (no de cordón)'],
+ 'Hijo de madre con hepatitis B: control a los 9–12 meses (Protocolo hepatitis B y C, MSP 2023)':['HBsAg del lactante','Anti-HBs del lactante'],
+ 'RN hijo de madre con Chagas: parasitológico del nacimiento a los 4 meses (Protocolo Chagas, MSP 2017)':['Parasitológico directo para T. cruzi (microhematocrito)','PCR para Trypanosoma cruzi'],
+ 'Hijo de madre con Chagas: serología a los 9–12 meses (Protocolo Chagas, MSP 2017)':['Serología Chagas (si procede de zona endémica)']
+};
+const PERF_REF={
+ 'Primera infancia: tamizaje de hemoglobina 6–23 meses según riesgo (ref. Colombia, Res. 3280)':['Hemoglobina / hematocrito (corregir por altitud)'],
+ 'Adolescencia (ref. Colombia, Res. 3280)':['Hemoglobina / hematocrito (corregir por altitud)','Serología sífilis (VDRL / RPR)','Serología VIH (con consentimiento)','Test de embarazo (β-hCG)']
+};
+const LAB_PERFILES={...PERF_PAL,...PERF_MFYC,...PERF_OBS,...PERF_PED,...PERF_ETMI,...PERF_REF};
+const NOTA_PERFIL={
+ 'Gestante con HBsAg positivo: evaluación (Protocolo hepatitis B y C, MSP 2023)':'Tabla de manejo en gestación: carga viral >200.000 UI/mL o HBeAg positivo, sin cirrosis → tenofovir disoproxil fumarato entre las semanas 28 y 32, al menos hasta el parto. <200.000 UI/mL o HBeAg negativo, sin cirrosis → seguimiento por especialidad. Con cirrosis → tratamiento de por vida por especialidad. Agregue ecografía hepática en Imagen. La cesárea no es obligatoria y no se suspende la lactancia.',
+ 'RN expuesto a VIH: 0–72 horas (GPC VIH MSP 2019)':'Recomendación grado A: carga viral o ADN proviral dentro de las primeras 72 horas; si es positiva, se confirma con otra muestra. La tabla de seguimiento añade a las 0–48 horas biometría, transaminasas, serologías STORCH y ELISA de cuarta generación (este último refleja anticuerpos maternos, no diagnostica). Vacuna de hepatitis B. No dar lactancia materna.',
+ 'Lactante expuesto a VIH: 6 semanas (o 14–28 días si alto riesgo) (GPC VIH MSP 2019)':'Recomendación grado A: repetir la carga viral a las 6 semanas de vida o 2 semanas después de terminar la profilaxis, en riesgo bajo o alto. Si el riesgo es alto y la primera fue indetectable, repetir también a los 14–28 días. Biometría y transaminasas a los 14–28 días y a las 4–6 semanas por toxicidad de antirretrovirales; profilaxis de Pneumocystis desde las 6 semanas.',
+ 'Lactante expuesto a VIH: 4 meses (GPC VIH MSP 2019)':'Recomendación grado A: tercera carga viral al cuarto mes cuando las dos previas fueron indetectables. Con tres cargas virales indetectables (≤72 h, 6–8 semanas sin antirretrovirales y 3–4 meses) en un niño sin lactancia materna se descarta la infección. Biometría a los 4–6 meses por toxicidad del TMP/SMX.',
+ 'Niño expuesto a VIH: serología a los 18 meses (GPC VIH MSP 2019)':'Recomendación grado A: serología entre los 18 y 24 meses (ELISA de cuarta generación) para confirmar la pérdida de anticuerpos maternos. Si es negativa, se descarta la infección.',
+ 'RN hijo de madre con sífilis: evaluación (guía PTMI VIH y sífilis, MSP)':'Prueba no treponémica cuantitativa en suero, nunca de cordón, más prueba treponémica. Un título del recién nacido 2 o más diluciones mayor que el materno indica infección. Si el caso lo amerita: biometría con plaquetas, función hepática, radiografía de huesos largos y de tórax (pedir en Imagen).',
+ 'Lactante seropositivo para sífilis: control a 1, 2, 3, 6 y 12 meses (guía PTMI, MSP)':'Seguimiento serológico de todo niño seropositivo para sífilis al mes y a los 2, 3, 6 y 12 meses de edad.',
+ 'Hijo de madre con hepatitis B: control a los 9–12 meses (Protocolo hepatitis B y C, MSP 2023)':'Al nacer: inmunoglobulina y vacuna monovalente dentro de las primeras 24 horas, idealmente en las primeras 12. Entre los 9 y 12 meses: anti-HBs y HBsAg para el diagnóstico final. Si el HBsAg es reactivo, referir a especialista. No suspender la lactancia materna.',
+ 'RN hijo de madre con Chagas: parasitológico del nacimiento a los 4 meses (Protocolo Chagas, MSP 2017)':'Sangre de cordón al nacer o venosa hasta los 10 días; procesar en menos de 12 horas. Pruebas parasitológicas directas hasta los 4 meses (la serología no sirve por los anticuerpos maternos). La PCR confirma en menores de 9 meses y requiere 2 resultados positivos consecutivos.',
+ 'Hijo de madre con Chagas: serología a los 9–12 meses (Protocolo Chagas, MSP 2017)':'Serología (ELISA e IFI) desde los 9–12 meses; todos los niños en riesgo sin diagnóstico la reciben al año. Después de los 12 meses, una serología reactiva confirma la infección; si sigue negativa a los 24 meses, se descarta la infección congénita.',
+ 'Primera infancia: tamizaje de hemoglobina 6–23 meses según riesgo (ref. Colombia, Res. 3280)':'La ruta colombiana tamiza hemoglobina entre los 6 y 23 meses según riesgo, en línea con el Paquete Priorizado del MSP de Ecuador. Para la infancia (6 a 9 años) no incluye exámenes de laboratorio de rutina en niños sanos.',
+ 'Adolescencia (ref. Colombia, Res. 3280)':'Hemoglobina y hematocrito en mujeres: una vez entre 10 y 13 años y otra entre 14 y 17. Prueba rápida de sífilis y de VIH según riesgo, con asesoría antes y después. Prueba de embarazo solo si se necesita. Quite lo que no corresponda.',
+ 'Control prenatal: primer control':'GPC Control prenatal (MSP): glucemia ≥126 mg/dL sugiere diabetes previa; 92–125 mg/dL, diabetes gestacional; <92 mg/dL, hacer PTOG a las 24–28 semanas. Urocultivo para bacteriuria asintomática. Si Rh negativo no sensibilizada: profilaxis anti-D, repetir a las 28 semanas. Hepatitis B (Protocolo MSP 2023): si no está vacunada o tiene esquema incompleto, repetir HBsAg a las 20 semanas y en el parto.',
+ 'Control prenatal: según riesgo (rubéola, toxoplasmosis, Chagas, hepatitis C)':'Rubéola si no hay antecedente de enfermedad ni vacuna; toxoplasmosis y Chagas solo con riesgo de exposición (zonas endémicas); hepatitis C según factores de riesgo. Quite lo que no corresponda.',
+ 'Control prenatal: 24–28 semanas':'PTOG solo si la glucemia inicial fue <92 mg/dL. VIH se repite entre las 24 y 34 semanas. Coombs indirecto solo si es Rh negativa.',
+ 'Control prenatal: tercer trimestre':'Repetir VDRL si hay conductas de riesgo de la gestante o su pareja. Estreptococo grupo B entre las 35–37 semanas solo con factores de riesgo.',
+ 'Preeclampsia / síndrome HELLP: evaluación':'GPC Trastornos hipertensivos del embarazo (MSP 2016). Si no hay relación proteína/creatinina ni proteinuria de 24 h, puede usarse tira reactiva. Agregue pruebas de bienestar fetal.',
+ 'Preeclampsia sin criterios de gravedad: control semanal':'Panel mínimo: plaquetas, creatinina y enzimas hepáticas, al menos semanal o antes si empeora.',
+ 'Recién nacido: tamizaje metabólico neonatal (días 4 a 28)':'Programa Nacional de Tamizaje Metabólico Neonatal: hipotiroidismo congénito, hiperplasia suprarrenal congénita, galactosemia y fenilcetonuria. Registrar el resultado en el formulario SNS vigente.',
+ 'Niñez: tamizaje de anemia (según criterio clínico)':'Manual de atención integral a la niñez (MSP 2018): solicitar según criterio clínico en los controles de 4 a 24 meses y corregir por altitud. Parte del Paquete Priorizado (menores de 2 años).'
+};
+const IMG_PLANTILLAS=[
+ ['RX convencional','Radiografía de tórax PA y lateral','Disnea / tos / sospecha de derrame pleural, neumonía o progresión pulmonar.'],
+ ['RX convencional','Radiografía de abdomen simple (de pie y decúbito)','Distensión abdominal, estreñimiento severo, sospecha de obstrucción intestinal.'],
+ ['RX convencional','Radiografía de columna / hueso doloroso','Dolor óseo localizado; descartar lesión lítica o fractura patológica.'],
+ ['Portátil','Radiografía de tórax portátil','Paciente encamado con disnea o sospecha de neumonía.'],
+ ['Ecografía','Ecografía abdominal','Dolor abdominal, ictericia, hepatomegalia, valoración de ascitis.'],
+ ['Ecografía','Ecografía para marcaje de paracentesis','Ascitis a tensión; marcaje de sitio de punción.'],
+ ['Ecografía','Ecografía pleural / marcaje de toracocentesis','Derrame pleural sintomático; marcaje de sitio de punción.'],
+ ['Ecografía','Ecografía renal y de vías urinarias','Deterioro de la función renal, sospecha de uropatía obstructiva, retención.'],
+ ['Ecografía','Eco Doppler venoso de miembros inferiores','Edema asimétrico, dolor de pantorrilla; descartar trombosis venosa profunda.'],
+ ['Tomografía','Tomografía de cráneo simple','Cefalea, focalidad neurológica, convulsión o confusión; descartar metástasis o sangrado.'],
+ ['Tomografía','Tomografía de tórax contrastada','Disnea progresiva, hemoptisis, síndrome de vena cava superior.'],
+ ['Tomografía','Tomografía de abdomen y pelvis contrastada','Dolor abdominal, sospecha de obstrucción intestinal, colecciones o progresión.'],
+ ['Resonancia','Resonancia magnética de columna (URGENTE)','Dolor dorsal o lumbar con debilidad, alteración sensitiva o de esfínteres: sospecha de compresión medular.'],
+ ['Otro','Gammagrafía ósea','Dolor óseo múltiple; estudio de metástasis óseas.']
+];
+const CONTROLADOS=['morfina','oxicodona','fentanilo','metadona','hidromorfona','buprenorfina','codeina','tapentadol','petidina','midazolam','diazepam','lorazepam','clonazepam','alprazolam','fenobarbital','ketamina','metilfenidato','zolpidem'];
+const ALARMA_DEF='Acuda a emergencia o comuníquese de inmediato si presenta: dolor que no cede con la dosis de rescate, dificultad para respirar que aumenta, somnolencia excesiva o dificultad para despertar, confusión o agitación nueva, vómitos persistentes, sangrado, fiebre, o falta de deposiciones por más de 3 días.';
+function enLetras(n){n=Math.floor(+n);if(!(n>=0))return '';if(n===0)return 'cero';
+ const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
+ const D=['','','','treinta','cuarenta','cincuenta','sesenta','setenta','ochenta','noventa'];
+ const C=['','ciento','doscientos','trescientos','cuatrocientos','quinientos','seiscientos','setecientos','ochocientos','novecientos'];
+ const m100=x=>x<30?U[x]:D[Math.floor(x/10)]+(x%10?' y '+U[x%10]:'');
+ const m1000=x=>x===100?'cien':(C[Math.floor(x/100)]+(x%100?' '+m100(x%100):'')).trim();
+ if(n<1000)return m1000(n);if(n<1000000){const k=Math.floor(n/1000),r=n%1000;return ((k===1?'mil':m1000(k)+' mil')+(r?' '+m1000(r):'')).trim();}return String(n);}
+const esControlado=dci=>CONTROLADOS.some(c=>norm(dci).includes(c));
+
+async function tabOrdenes(){
+  const [rs,ss]=await Promise.all([API.list('recetas',{paciente_id:PAC.id},'fecha',false),API.list('solicitudes',{paciente_id:PAC.id},'fecha',false)]);
+  $('#tab').innerHTML=`<div class="card"><h2>Nueva orden</h2><div class="esc-btns">
+  <button class="btn" onclick="formReceta()">Receta médica</button><button class="btn sec" onclick="formLab()">Solicitud de laboratorio</button><button class="btn sec" onclick="formImg()">Solicitud de imagen</button></div></div>
+  <div id="ordForm"></div>
+  <div class="card"><h2>Historial</h2><table><tr><th>Fecha</th><th>Tipo</th><th>Detalle</th><th></th></tr>
+  ${[...rs.map(r=>({...r,_t:'REC'})),...ss.map(s=>({...s,_t:s.tipo}))].sort((a,b)=>b.fecha.localeCompare(a.fecha)).map(o=>`<tr><td>${fmtF(o.fecha)}</td><td>${o._t==='REC'?'Receta':o._t==='LAB'?'Laboratorio':'Imagen'}</td>
+  <td>${o._t==='REC'?h((o.contenido.items||[]).map(i=>i.dci).join(', ')):o._t==='LAB'?h((o.contenido.examenes||[]).length+' exámenes'+(o.contenido.perfil?' · '+o.contenido.perfil:'')):h(o.contenido.estudio)}${o.prioridad?` <span class="pill ${o.prioridad==='Urgente'?'bad':''}">${h(o.prioridad)}</span>`:''}</td>
+  <td class="right"><button class="btn sec sm" onclick="${o._t==='REC'?`imprimirReceta('${o.id}')`:`imprimirSolicitud('${o.id}')`}">Imprimir</button></td></tr>`).join('')||'<tr><td colspan=4 class="muted">Sin órdenes</td></tr>'}</table></div>`;
+}
+async function dxPrevios(){const hs=await API.list('historias_058',{paciente_id:PAC.id},'fecha_atencion',false);const d=hs[0]?.datos||{};return [...(d.dx_post||[]),...(d.dx_ingreso||[])].filter(x=>x.cie||x.desc);}
+async function bloqueDx(){const dx=await dxPrevios();const a=dx[0]||{},b=dx[1]||{};
+  return `<table><tr><th>Diagnóstico</th><th style="width:110px">CIE-10</th><th style="width:150px">PRE / DEF</th></tr>${[a,b].map((d,i)=>`<tr><td class="ac"><input name="dx_${i}_desc" value="${h(d.desc)}" autocomplete="off" oninput="acCIE(this,'dx',${i})" placeholder="Escriba el diagnóstico o el código…"></td><td class="ac"><input name="dx_${i}_cie" value="${h(d.cie)}" autocomplete="off" oninput="acCIE(this,'dx',${i})"></td><td><label class="chk"><input type="radio" name="dx_${i}_tipo" value="PRE" ${d.tipo!=='DEF'?'checked':''}>PRE</label><label class="chk"><input type="radio" name="dx_${i}_tipo" value="DEF" ${d.tipo==='DEF'?'checked':''}>DEF</label></td></tr>`).join('')}</table>`;}
+const leerDx2=f=>{const a=[];for(let i=0;i<2;i++){const d={desc:f[`dx_${i}_desc`],cie:f[`dx_${i}_cie`],tipo:f[`dx_${i}_tipo`]};['desc','cie','tipo'].forEach(k=>delete f[`dx_${i}_${k}`]);if(d.desc||d.cie)a.push(d);}return a;};
+
+/* ---- Laboratorio ---- */
+async function formLab(){
+  $('#ordForm').innerHTML=`<div class="card" id="flab"><h2>Solicitud de laboratorio clínico</h2>
+  <div class="row"><div><label>Perfil (marca sus exámenes; luego puede ajustar)</label><select id="perfilSel" onchange="aplicarPerfil(this.value)"><option value="">— Sin perfil —</option><optgroup label="Cuidados paliativos">${Object.keys(PERF_PAL).map(p=>`<option>${p}</option>`).join('')}</optgroup><optgroup label="Medicina familiar y comunitaria (ref. atención primaria de Cataluña)">${Object.keys(PERF_MFYC).map(p=>`<option>${p}</option>`).join('')}</optgroup><optgroup label="Obstetricia (GPC del MSP Ecuador)">${Object.keys(PERF_OBS).map(p=>`<option>${p}</option>`).join('')}</optgroup><optgroup label="Niñez (programas y manual del MSP Ecuador)">${Object.keys(PERF_PED).map(p=>`<option>${p}</option>`).join('')}</optgroup><optgroup label="Transmisión materno-infantil: VIH, sífilis, hepatitis B y Chagas (normas del MSP Ecuador)">${Object.keys(PERF_ETMI).map(p=>`<option>${p}</option>`).join('')}</optgroup><optgroup label="Referencias de Colombia (sin norma equivalente del MSP)">${Object.keys(PERF_REF).map(p=>`<option>${p}</option>`).join('')}</optgroup></select><div id="notaPerfil" class="leyenda" style="display:none;margin-top:8px"></div></div>
+  <div><label>Prioridad</label><select name="prioridad"><option>Rutina</option><option>Urgente</option><option>Control</option></select></div><div><label>Servicio / modalidad</label><select name="servicio"><option>Consulta externa</option><option>Domicilio (toma de muestra a domicilio)</option><option>Hospitalización</option><option>Emergencia</option></select></div></div>
+  <p class="muted" style="margin-top:6px">Puede aplicar varios perfiles: se suman. Pida solo lo que cambie su conducta: la iniciativa <i>Essencial</i> (AQuAS, Cataluña) desaconseja las analíticas de rutina en personas sanas y el cribado poblacional de vitamina D.</p>
+  <div class="sec-h">EXÁMENES SOLICITADOS</div>
+  ${Object.entries(LAB_CATALOGO).map(([g,xs])=>`<h3>${g}</h3>${xs.map(x=>`<label class="chk" style="min-width:250px;margin:3px 14px 3px 0"><input type="checkbox" data-ex="${h(x)}">${h(x)}</label>`).join('')}`).join('')}
+  <p></p><label>Otros exámenes</label><input name="otros">
+  <div class="sec-h">DIAGNÓSTICO</div>${await bloqueDx()}
+  <p></p><label>Resumen clínico / justificación</label><textarea name="motivo"></textarea>
+  <p><label class="chk"><input type="checkbox" name="ayunas">Requiere ayuno de 8 horas</label></p>
+  <div class="flex"><button class="btn" onclick="guardarLab()">Guardar e imprimir</button><button class="btn sec" onclick="$('#ordForm').innerHTML=''">Cancelar</button></div></div>`;
+  $('#ordForm').scrollIntoView({behavior:'smooth'});
+}
+function aplicarPerfil(p){const np=$('#notaPerfil');if(np){np.style.display=NOTA_PERFIL[p]?'block':'none';np.textContent=NOTA_PERFIL[p]||'';}const set=new Set(LAB_PERFILES[p]||[]);document.querySelectorAll('#flab [data-ex]').forEach(c=>{if(set.has(c.dataset.ex))c.checked=true;});if(p)toast(`Perfil "${p}" aplicado`);}
+async function guardarLab(){
+  const root=$('#flab');const f=formData(root);const examenes=[...root.querySelectorAll('[data-ex]:checked')].map(c=>c.dataset.ex);
+  if(f.otros)examenes.push(...f.otros.split(/[,;]\s*/).filter(Boolean));
+  if(!examenes.length)return toast('Seleccione al menos un examen');
+  if(!PERFIL.nombres||!PERFIL.codigo_msp)return toast('Complete su nombre y código MSP en "Mi perfil"');
+  const prioridad=f.prioridad;delete f.prioridad;const diagnosticos=leerDx2(f);
+  const contenido={...f,examenes,perfil:$('#perfilSel').value,diagnosticos,profesional:{nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp,establecimiento:PERFIL.establecimiento}};
+  const r=await safe(()=>API.insert('solicitudes',{paciente_id:PAC.id,fecha:new Date().toISOString(),tipo:'LAB',prioridad,contenido}));
+  if(r){toast('Solicitud guardada');await tabOrdenes();imprimirSolicitud(r.id);}
+}
+/* ---- Imagen ---- */
+async function formImg(){
+  $('#ordForm').innerHTML=`<div class="card" id="fimg"><h2>Solicitud de imagenología</h2>
+  <label>Plantilla</label><select id="imgSel" onchange="aplicarImg(this.value)"><option value="">— Elija un estudio frecuente o escriba abajo —</option>${IMG_PLANTILLAS.map((p,i)=>`<option value="${i}">${p[1]}</option>`).join('')}</select><p></p>
+  <div class="row"><div><label>Tipo de estudio</label><select name="modalidad">${['RX convencional','Portátil','Ecografía','Mamografía','Tomografía','Resonancia','Procedimiento','Otro'].map(o=>`<option>${o}</option>`).join('')}</select></div>
+  <div style="flex:2"><label>Estudio solicitado *</label><input name="estudio"></div><div><label>Prioridad</label><select name="prioridad"><option>Rutina</option><option>Urgente</option><option>Control</option></select></div></div><p></p>
+  <div class="row"><div><label>¿Requiere contraste?</label><select name="contraste"><option>No</option><option>Sí</option></select></div><div><label>¿Requiere sedación?</label><select name="sedacion"><option>No</option><option>Sí</option></select></div><div><label>¿Puede movilizarse?</label><select name="movilidad"><option>Sí</option><option>Con ayuda / silla de ruedas</option><option>No (encamado)</option></select></div></div>
+  <div class="sec-h">MOTIVO DE LA SOLICITUD Y CUADRO CLÍNICO ACTUAL</div><textarea name="motivo"></textarea>
+  <div class="row"><div><label>Función renal (creatinina / TFG) si lleva contraste</label><input name="funcion_renal"></div><div><label>Alergias (contraste, otras)</label><input name="alergias"></div></div>
+  <div class="sec-h">DIAGNÓSTICO</div>${await bloqueDx()}<p></p>
+  <div class="flex"><button class="btn" onclick="guardarImg()">Guardar e imprimir</button><button class="btn sec" onclick="$('#ordForm').innerHTML=''">Cancelar</button></div></div>`;
+  $('#ordForm').scrollIntoView({behavior:'smooth'});
+}
+function aplicarImg(i){const p=IMG_PLANTILLAS[i];if(!p)return;const r=$('#fimg');r.querySelector('[name=modalidad]').value=p[0];r.querySelector('[name=estudio]').value=p[1];r.querySelector('[name=motivo]').value=p[2];r.querySelector('[name=contraste]').value=/contrastada/i.test(p[1])?'Sí':'No';if(/URGENTE/.test(p[1]))r.querySelector('[name=prioridad]').value='Urgente';}
+async function guardarImg(){
+  const f=formData($('#fimg'));if(!f.estudio)return toast('Indique el estudio solicitado');
+  if(!PERFIL.nombres||!PERFIL.codigo_msp)return toast('Complete su nombre y código MSP en "Mi perfil"');
+  const prioridad=f.prioridad;delete f.prioridad;const diagnosticos=leerDx2(f);
+  const contenido={...f,diagnosticos,profesional:{nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp,establecimiento:PERFIL.establecimiento}};
+  const r=await safe(()=>API.insert('solicitudes',{paciente_id:PAC.id,fecha:new Date().toISOString(),tipo:'IMG',prioridad,contenido}));
+  if(r){toast('Solicitud guardada');await tabOrdenes();imprimirSolicitud(r.id);}
+}
+function encabezado(titulo,sub,fecha,pr){const p=PAC;return `<div class="hdr"><div><b>${h(pr.establecimiento||PERFIL.establecimiento||'')}</b><br>${h(PERFIL.institucion||'')}</div><div style="text-align:right"><b>${titulo}</b><br>${sub}</div></div>
+  <table><tr><th>Paciente</th><td>${h(p.apellidos)} ${h(p.nombres)}</td><th>C.I.</th><td>${h(p.cedula)}</td><th>Nº HC</th><td>${h(p.num_hc)}</td></tr><tr><th>Edad</th><td>${edad(p.fecha_nacimiento)} años</td><th>Sexo</th><td>${p.sexo==='H'?'Hombre':p.sexo==='M'?'Mujer':''}</td><th>Fecha</th><td>${fmtF(fecha)} ${fmtH(fecha)}</td></tr></table>`;}
+const tablaDx=ds=>`<table><tr><th>Diagnóstico</th><th>CIE-10</th><th>PRE/DEF</th></tr>${(ds||[]).map(d=>`<tr><td>${h(d.desc)}</td><td>${h(d.cie)}</td><td>${h(d.tipo)}</td></tr>`).join('')||'<tr><td colspan=3>&nbsp;</td></tr>'}</table>`;
+const firmaProf=pr=>`<table style="margin-top:8px"><tr><td style="height:58px;vertical-align:bottom">${h(pr.nombres)}<br>Código MSP / registro ACESS: ${h(pr.codigo_msp)}<br><b>Firma y sello del profesional</b></td></tr></table>`;
+async function imprimirSolicitud(id){
+  const s=await API.get('solicitudes',id);const c=s.contenido,pr=c.profesional||{};
+  let cuerpo;
+  if(s.tipo==='LAB'){const grupos=Object.entries(LAB_CATALOGO).map(([g,xs])=>[g,xs.filter(x=>c.examenes.includes(x))]).filter(([,xs])=>xs.length);const otros=c.examenes.filter(x=>!Object.values(LAB_CATALOGO).flat().includes(x));
+    cuerpo=`<div class="ph">ESTUDIOS SOLICITADOS ${c.perfil?'· Perfil: '+h(c.perfil):''}</div><table><tr><th>Prioridad</th><td>${h(s.prioridad)}</td><th>Servicio</th><td>${h(c.servicio)}</td><th>Ayuno</th><td>${c.ayunas?'Sí, 8 horas':'No'}</td></tr></table>
+    <table>${grupos.map(([g,xs])=>`<tr><th style="width:30%">${g}</th><td>${xs.map(h).join(' · ')}</td></tr>`).join('')}${otros.length?`<tr><th>Otros</th><td>${otros.map(h).join(' · ')}</td></tr>`:''}</table>`;}
+  else cuerpo=`<div class="ph">ESTUDIO DE IMAGENOLOGÍA SOLICITADO</div><table><tr><th>Tipo</th><td>${h(c.modalidad)}</td><th>Prioridad</th><td>${h(s.prioridad)}</td></tr><tr><th>Estudio</th><td colspan=3><b>${h(c.estudio)}</b></td></tr><tr><th>Contraste</th><td>${h(c.contraste)}</td><th>Sedación</th><td>${h(c.sedacion)}</td></tr><tr><th>Movilidad</th><td>${h(c.movilidad)}</td><th>Alergias</th><td>${h(c.alergias)}</td></tr>${c.contraste==='Sí'?`<tr><th>Función renal</th><td colspan=3>${h(c.funcion_renal)}</td></tr>`:''}</table>`;
+  imprimir(`<div class="pf">${encabezado(s.tipo==='LAB'?'LABORATORIO CLÍNICO · SOLICITUD':'IMAGENOLOGÍA · SOLICITUD','Estructura según SNS-MSP/HCU-form. '+(s.tipo==='LAB'?'010A':'012A'),s.fecha,pr)}
+  ${cuerpo}<div class="ph">MOTIVO DE LA SOLICITUD / CUADRO CLÍNICO ACTUAL</div><div class="txt">${h(c.motivo)}</div>
+  <div class="ph">DIAGNÓSTICO</div>${tablaDx(c.diagnosticos)}<div class="ph">PROFESIONAL RESPONSABLE</div>${firmaProf(pr)}
+  <div class="foot"><span>Servicio de Cuidados Paliativos</span><span>${h(s.id).slice(0,8)}</span></div></div>`);
+}
+/* ---- Receta ---- */
+let REC_N=0;
+function filaRec(i){return `<div class="card" style="padding:12px;margin-bottom:10px" data-rec="${i}"><div class="flex space"><b>Medicamento ${i+1}</b><button type="button" class="btn sec sm" onclick="this.closest('[data-rec]').remove()">Quitar</button></div>
+  <div class="ac" style="margin:8px 0"><input placeholder="Buscar en el CNMB o escribir el nombre genérico (DCI)…" autocomplete="off" oninput="acRec(this,${i})" name="r${i}_dci"></div>
+  <div class="row"><div><label>Forma farmacéutica</label><input name="r${i}_forma"></div><div><label>Concentración</label><input name="r${i}_conc"></div><div><label>Vía</label><input name="r${i}_via" list="vias"></div></div><p></p>
+  <div class="row"><div><label>Dosis</label><input name="r${i}_dosis" placeholder="Ej. 5 mg (2,5 ml)"></div><div><label>Frecuencia</label><input name="r${i}_frec" placeholder="Ej. cada 4 horas"></div><div><label>Duración</label><input name="r${i}_dur" placeholder="Ej. 7 días"></div><div><label>Cantidad total (número)</label><input type="number" min="1" name="r${i}_cant" oninput="this.closest('[data-rec]').querySelector('.letras').textContent=enLetras(this.value)"><small class="muted letras"></small></div></div><p></p>
+  <label>Rescate / indicación adicional</label><input name="r${i}_extra" placeholder="Ej. Rescate: 2,5 mg si dolor, máximo cada 1 hora">
+  <p><label class="chk"><input type="checkbox" name="r${i}_ctrl" onchange="avisoCtrl()">Estupefaciente / psicotrópico (requiere receta especial)</label></p></div>`;}
+async function acRec(input,i){const l=await cargarCNMB();if(!l.length){acCerrar();return;}const it=buscar(l,input.value,20);
+  acMostrar(input,it,m=>`<b>${h(m.dci)}</b>${h(m.forma)} ${h(m.conc)}<small>${h(m.atc)} · ${h(m.via)} · Prescripción: ${h(m.nivel_presc)} (${h(descNivel(m.nivel_presc))})</small>`,m=>{const c=input.closest('[data-rec]');input.value=m.dci;c.querySelector(`[name=r${i}_forma]`).value=m.forma||'';c.querySelector(`[name=r${i}_conc]`).value=m.conc||'';c.querySelector(`[name=r${i}_via]`).value=m.via||'';c.querySelector(`[name=r${i}_ctrl]`).checked=esControlado(m.dci);avisoCtrl();});}
+function avisoCtrl(){const any=[...document.querySelectorAll('#frec [name$=_ctrl]')].some(c=>c.checked);$('#avisoCtrl').style.display=any?'block':'none';}
+async function formReceta(){
+  REC_N=0;const prev=(await API.list('recetas',{paciente_id:PAC.id},'fecha',false))[0];
+  $('#ordForm').innerHTML=`<div class="card" id="frec"><h2>Receta médica (AM 00031-2020)</h2>
+  <datalist id="vias">${['Oral','Subcutánea','Intravenosa','Intramuscular','Transdérmica','Sublingual','Rectal','Tópica','Inhalatoria','Oftálmica'].map(v=>`<option>${v}</option>`).join('')}</datalist>
+  <div class="row"><div><label>Ciudad</label><input name="ciudad" value="${h(prev?.contenido?.ciudad||'')}"></div><div><label>Ámbito (define la vigencia)</label><select name="ambito"><option>Consulta externa / domicilio (3 días)</option><option>Emergencia (1 día)</option></select></div><div style="flex:2"><label>Alergias *</label><input name="alergias" value="${h(prev?.contenido?.alergias||'')}" placeholder="Ej. Niega alergias / Penicilina"></div></div>
+  <div class="sec-h">DIAGNÓSTICO (CIE-10)</div>${await bloqueDx()}
+  <div class="sec-h">MEDICAMENTOS</div><div id="recItems">${filaRec(REC_N++)}</div>
+  <button type="button" class="btn sec" onclick="$('#recItems').insertAdjacentHTML('beforeend',filaRec(REC_N++))">+ Agregar medicamento</button>
+  <div id="avisoCtrl" class="notice" style="display:none;margin-top:10px">Los medicamentos marcados como <b>estupefacientes o psicotrópicos</b> no se imprimirán en esta receta: deben prescribirse en la <b>receta especial</b> numerada que entrega la ACESS, que es el único documento legal para su dispensación (vigencia de 5 días hábiles). Sí aparecerán en las indicaciones para el paciente.</div>
+  <div class="sec-h">INDICACIONES PARA EL PACIENTE</div>
+  <label>Signos de alarma</label><textarea name="alarma">${h(prev?.contenido?.alarma||ALARMA_DEF)}</textarea><p></p>
+  <label>Recomendaciones no farmacológicas</label><textarea name="no_farm">${h(prev?.contenido?.no_farm||'')}</textarea><p></p>
+  <div class="row"><div><label>Teléfono de contacto permanente del prescriptor *</label><input name="tel_prof" value="${h(prev?.contenido?.tel_prof||PERFIL.telefono||'')}"></div><div><label>Próximo control</label><input name="control" placeholder="Ej. 10/12/2026 · visita domiciliaria"></div></div><p></p>
+  <div class="flex"><button class="btn" onclick="guardarReceta()">Guardar e imprimir</button><button class="btn sec" onclick="$('#ordForm').innerHTML=''">Cancelar</button></div></div>`;
+  $('#ordForm').scrollIntoView({behavior:'smooth'});
+}
+async function guardarReceta(){
+  const root=$('#frec');const f=formData(root);
+  const items=[...root.querySelectorAll('[data-rec]')].map(c=>{const i=c.dataset.rec,g=k=>f[`r${i}_${k}`];return {dci:g('dci'),forma:g('forma'),conc:g('conc'),via:g('via'),dosis:g('dosis'),frec:g('frec'),dur:g('dur'),cant:g('cant'),extra:g('extra'),ctrl:g('ctrl')};}).filter(x=>x.dci);
+  if(!items.length)return toast('Agregue al menos un medicamento');
+  for(const x of items){if(!x.forma||!x.conc||!x.via||!x.dosis||!x.frec||!x.dur||!x.cant)return toast(`Complete forma, concentración, vía, dosis, frecuencia, duración y cantidad de ${x.dci}`);}
+  if(!f.alergias)return toast('Registre las alergias (o "Niega alergias")');
+  if(!f.tel_prof)return toast('Indique su teléfono de contacto permanente');
+  if(!PERFIL.nombres||!PERFIL.codigo_msp)return toast('Complete su nombre y código MSP en "Mi perfil"');
+  const diagnosticos=leerDx2(f);if(!diagnosticos.some(d=>d.cie))return toast('El diagnóstico con código CIE-10 es obligatorio en la receta');
+  const contenido={ciudad:f.ciudad,ambito:f.ambito,alergias:f.alergias,diagnosticos,items,alarma:f.alarma,no_farm:f.no_farm,tel_prof:f.tel_prof,control:f.control,profesional:{nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp,establecimiento:PERFIL.establecimiento}};
+  const r=await safe(()=>API.insert('recetas',{paciente_id:PAC.id,fecha:new Date().toISOString(),contenido}));
+  if(r){toast('Receta guardada');await tabOrdenes();imprimirReceta(r.id);}
+}
+async function imprimirReceta(id){
+  const r=await API.get('recetas',id);const c=r.contenido,pr=c.profesional||{},p=PAC;
+  const ord=c.items.filter(x=>!x.ctrl),ctrl=c.items.filter(x=>x.ctrl);
+  const vig=/Emergencia/.test(c.ambito)?'1 día':'3 días';
+  const ind=x=>`<li><b>${h(x.dci)}</b> ${h(x.conc)} (${h(x.forma)}): ${h(x.dosis)}, ${h(x.frec)}, vía ${h(x.via).toLowerCase()}, durante ${h(x.dur)}.${x.extra?' '+h(x.extra)+'.':''}${x.ctrl?' <i>(con receta especial)</i>':''}</li>`;
+  imprimir(`<div class="pf">
+  <div class="hdr"><div><b>${h(pr.establecimiento||'')}</b><br>${h(pr.nombres)} · Cód. ${h(pr.codigo_msp)}</div><div style="text-align:right"><b>RECETA MÉDICA</b><br>${h(c.ciudad)}, ${fmtF(r.fecha)}</div></div>
+  <table><tr><th>Paciente</th><td colspan=3>${h(p.apellidos)} ${h(p.nombres)}</td><th>Edad</th><td>${edad(p.fecha_nacimiento)} años</td></tr><tr><th>Diagnóstico</th><td colspan=5>${c.diagnosticos.map(d=>`${h(d.cie)} ${h(d.desc)}`).join(' · ')}</td></tr><tr><th>Alergias</th><td colspan=5>${h(c.alergias)}</td></tr></table>
+  <div class="ph">Rp.</div><table><tr><th>Medicamento (DCI)</th><th>Forma</th><th>Concentración</th><th>Vía</th><th>Posología</th><th>Cantidad</th></tr>
+  ${ord.map(x=>`<tr><td><b>${h(x.dci)}</b></td><td>${h(x.forma)}</td><td>${h(x.conc)}</td><td>${h(x.via)}</td><td>${h(x.dosis)}, ${h(x.frec)}, ${h(x.dur)}</td><td>${h(x.cant)} (${enLetras(x.cant)})</td></tr>`).join('')||'<tr><td colspan=6>—</td></tr>'}</table>
+  ${ctrl.length?`<p style="font-size:10px"><b>Prescritos en receta especial (ACESS):</b> ${ctrl.map(x=>h(x.dci)).join(', ')}</p>`:''}
+  <p style="font-size:10px">Vigencia: ${vig} desde la fecha de prescripción${ord.length?'; antimicrobianos: máximo 3 días':''}.</p>
+  ${firmaProf(pr)}
+  <div style="border-top:2px dashed #555;margin:16px 0 10px;text-align:center;font-size:9px">✂ desprender · INDICACIONES PARA EL PACIENTE</div>
+  <div class="hdr"><div><b>INDICACIONES</b> · ${h(p.apellidos)} ${h(p.nombres)}</div><div>${fmtF(r.fecha)}</div></div>
+  <div class="txt" style="border-top:1px solid #444"><ol style="margin:0;padding-left:18px">${c.items.map(ind).join('')}</ol></div>
+  <div class="ph">SIGNOS DE ALARMA</div><div class="txt">${h(c.alarma)}</div>
+  ${c.no_farm?`<div class="ph">RECOMENDACIONES NO FARMACOLÓGICAS</div><div class="txt">${h(c.no_farm)}</div>`:''}
+  ${c.control?`<p><b>Próximo control:</b> ${h(c.control)}</p>`:''}
+  <table style="margin-top:8px"><tr><td style="height:50px;vertical-align:bottom">${h(pr.nombres)} · Registro ${h(pr.codigo_msp)} · Teléfono de contacto: ${h(c.tel_prof)}<br><b>Firma del prescriptor</b></td></tr></table>
+  <div class="foot"><span>Contenido según Acuerdo Ministerial 00031-2020</span><span>${h(r.id).slice(0,8)}</span></div></div>`);
+}
+
+/* ===================== Citas del paciente ===================== */
+async function tabCitas(){
+  const cs=await API.list('citas',{paciente_id:PAC.id},'fecha_hora',false);
+  $('#tab').innerHTML=`<div class="card" id="fcita"><h2>Agendar cita</h2>
+  ${!PAC.consentimiento_whatsapp?'<div class="notice">Este paciente no tiene autorización de contacto por WhatsApp registrada. Puede agendar, pero el botón de WhatsApp estará desactivado.</div><p></p>':''}
+  <div class="row"><div><label>Fecha</label><input type="date" name="fecha" value="${hoy()}"></div><div><label>Hora</label><input type="time" name="hora" value="09:00"></div><div><label>Tipo</label><select name="tipo"><option>Consulta</option><option>Visita domiciliaria</option><option>Telemedicina</option></select></div><div style="flex:2"><label>Notas (no clínicas)</label><input name="notas"></div></div><p></p>
+  <button class="btn" onclick="guardarCita()">Agendar</button></div>
+  <div class="card"><h2>Citas</h2>${tablaCitas(cs,{[PAC.id]:PAC},true)}</div>`;
+}
+async function guardarCita(){const f=formData($('#fcita'));const fh=new Date(`${f.fecha}T${f.hora}:00`).toISOString();
+  if(await safe(()=>API.insert('citas',{paciente_id:PAC.id,fecha_hora:fh,tipo:f.tipo,notas:f.notas,estado:'Programada'}))){toast('Cita agendada');tabCitas();}}
+
+/* ===================== Exportar / derechos del titular ===================== */
+function tabExport(){
+  $('#tab').innerHTML=`<div class="card"><h2>Derechos del titular (LOPDP)</h2>
+  <p>Use estas opciones cuando el paciente o su representante ejerza sus derechos de <b>acceso</b> o <b>portabilidad</b>. La rectificación se hace editando sus datos; los registros clínicos firmados se corrigen mediante addendum. La eliminación de la historia clínica está limitada por la obligación legal de conservarla según la normativa del MSP; puede archivar al paciente.</p>
+  <div class="flex"><button class="btn" onclick="exportarJSON()">Descargar todos sus datos (JSON)</button><button class="btn sec" onclick="imprimirTodo()">Imprimir expediente completo</button></div></div>`;
+}
+async function expediente(){const id=PAC.id;const [h0,es,ec,ev,ci,cs,so,re]=await Promise.all(['historias_058','esas','escalas','evoluciones','citas','consentimientos','solicitudes','recetas'].map(t=>API.list(t,{paciente_id:id},t==='citas'?'fecha_hora':t==='historias_058'?'fecha_atencion':'fecha',true)));return {exportado:new Date().toISOString(),responsable:{nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp},paciente:PAC,historias_058:h0,esas:es,escalas:ec,evoluciones:ev,consentimientos_informados:cs,solicitudes_examenes:so,recetas:re,citas:ci};}
+async function exportarJSON(){const d=await expediente();const b=new Blob([JSON.stringify(d,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.target='_blank';a.download=`expediente_${(PAC.cedula||PAC.apellidos).replace(/\W/g,'')}_${hoy()}.json`;a.click();}
+async function imprimirTodo(){const d=await expediente();let html='';for(const x of d.historias_058)html+=await html058(x);
+  html+=`<div class="pf"><div class="ph">EVOLUCIONES</div>${d.evoluciones.map(e=>`<p><b>${fmtF(e.fecha)} ${fmtH(e.fecha)} · ${h(e.modalidad)}</b><br><span style="white-space:pre-wrap">${h(e.nota)}</span>${e.indicaciones?`<br><i>Indicaciones:</i> ${h(e.indicaciones)}`:''}</p>`).join('')||'<p>Sin evoluciones</p>'}</div>`;
+  imprimir(html);}
+
+/* ===================== Impresión Form. 058 ===================== */
+function imprimir(html){const pr=$('#print');pr.innerHTML=`<div class="pbar"><b>Vista previa de impresión</b><button class="btn sec sm" onclick="try{window.print()}catch(e){}">Imprimir / PDF</button><button class="btn sec sm" onclick="cerrarPrint()">Cerrar</button></div>`+html;pr.classList.add('open');pr.scrollTop=0;}
+function cerrarPrint(){const pr=$('#print');pr.classList.remove('open');pr.innerHTML='';}
+function ask(msg){return new Promise(res=>{const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card"><p style="margin-top:0">${h(msg)}</p><div class="flex" style="justify-content:flex-end"><button class="btn sec" data-v="0">Cancelar</button><button class="btn" data-v="1">Aceptar</button></div></div>`;m.addEventListener('click',e=>{const v=e.target.dataset?.v;if(v!==undefined){m.remove();res(v==='1');}});document.body.appendChild(m);});}
+function aviso(html){const m=document.createElement('div');m.className='modal';m.innerHTML=`<div class="card">${html}<div class="flex" style="justify-content:flex-end;margin-top:12px"><button class="btn sec" onclick="this.closest('.modal').remove()">Cerrar</button></div></div>`;document.body.appendChild(m);}
+const X=b=>b?'<span class="x">X</span>':'&nbsp;';
+async function html058(x){
+  const d=x.datos||{}, p=d.paciente_snapshot||PAC, prof=d.profesional||{nombres:PERFIL.nombres,codigo_msp:PERFIL.codigo_msp};
+  const esas=(await API.list('esas',{paciente_id:x.paciente_id},'fecha',true)).slice(-14);
+  const esc=await API.list('escalas',{paciente_id:x.paciente_id},'fecha',true);
+  const fechasEsc=[...new Set(esc.map(e=>e.fecha))].slice(-6);
+  const dx=(arr=[])=>{let r='';for(let i=0;i<3;i++){const a=arr[i]||{},b=arr[i+3]||{};r+=`<tr><td>${h(a.desc)}</td><td>${h(a.cie)}</td><td>${X(a.tipo==='DEF')}</td><td>${X(a.tipo==='PRES')}</td><td>${h(b.desc)}</td><td>${h(b.cie)}</td><td>${X(b.tipo==='DEF')}</td><td>${X(b.tipo==='PRES')}</td>${i===0&&arr===d.dx_ingreso?`<td rowspan=3>ONCOLÓGICA ${X(d.patologia==='ONCOLÓGICA')}<br><br>NO ONCOLÓGICA ${X(d.patologia==='NO ONCOLÓGICA')}</td>`:''}</tr>`;}return r;};
+  const sn=v=>`SI ${X(v==='SI')} &nbsp; NO ${X(v==='NO')}`;
+  const sv=[['TA',d.sv_ta],['FC',d.sv_fc],['FR',d.sv_fr],['T°',d.sv_t],['SatO₂',d.sv_sat],['Peso',d.sv_peso]].filter(v=>v[1]).map(v=>`${v[0]}: ${h(v[1])}`).join(' · ');
+  return `<div class="pf">
+  <div class="hdr"><div><b>Ministerio de Salud Pública</b><br>Dirección Nacional de Discapacidades</div><div><b>CUIDADOS PALIATIVOS</b></div></div>
+  <table><tr><th>INSTITUCIÓN DEL SISTEMA</th><th>Nº HISTORIA CLÍNICA</th><th>ESTABLECIMIENTO DE SALUD</th><th>REFERIDO DE:</th><th>SERVICIO:</th></tr><tr><td>${h(d.institucion)}</td><td>${h(p.num_hc)}</td><td>${h(d.establecimiento)}</td><td>${h(d.referido_de)}</td><td>${h(d.servicio)}</td></tr></table>
+  <div class="ph">1. DATOS DEL USUARIO/USUARIA</div>
+  <table><tr><th>NOMBRES</th><th>APELLIDOS</th><th>CÉD. CIUDADANÍA/PASAPORTE</th><th>FECHA DE NACIMIENTO</th><th>EDAD</th><th>SEXO</th><th>FECHA DE INICIO ATENCIÓN</th></tr>
+  <tr><td>${h(p.nombres)}</td><td>${h(p.apellidos)}</td><td>${h(p.cedula)}</td><td>${fmtF(p.fecha_nacimiento)}</td><td>${p.edad??edad(p.fecha_nacimiento)}</td><td>${p.sexo==='H'?'1.H':p.sexo==='M'?'2.M':''}</td><td>${fmtF(x.fecha_atencion)}</td></tr>
+  <tr><td colspan=7>Lugar de residencia habitual: ${h(p.residencia)}</td></tr><tr><td colspan=4>Dirección: ${h(p.direccion)}</td><td colspan=3>Teléfonos: ${h(p.telefonos)}</td></tr></table>
+  <div class="ph">2. CUIDADOR/A PRINCIPAL</div>
+  <table><tr><td colspan=2>${PARENTESCOS.map(o=>`${o} [${X(p.cuidador_parentesco===o)}]`).join(' &nbsp; ')}</td></tr><tr><td>Nombre del cuidador/a principal: ${h(p.cuidador_nombre)}</td><td>Teléfonos: ${h(p.cuidador_telefonos)}</td></tr></table>
+  <table><tr><th class="ph">3. DIAGNÓSTICO AL INGRESO A CP</th><th>CIE 10</th><th>DEF</th><th>PRES</th><th>DIAGNÓSTICO AL INGRESO A CP</th><th>CIE 10</th><th>DEF</th><th>PRES</th><th>PATOLOGÍA POR LA QUE INGRESA A CP</th></tr>${dx(d.dx_ingreso)}</table>
+  <div class="ph">4. MOTIVO DE CONSULTA</div><div class="txt">${h(d.motivo)}</div>
+  <div class="ph">5. ENFERMEDAD ACTUAL (Incluye tratamientos realizados)</div><div class="txt" style="min-height:90px">${h(d.enfermedad_actual)}</div>
+  <div class="ph">6. ANTECEDENTES PATOLÓGICOS PERSONALES Y HÁBITOS</div><div class="txt" style="min-height:80px">${h(d.antecedentes)}</div>
+  <div class="ph">7. CONOCIMIENTO DE LA ENFERMEDAD: DEL PACIENTE / DEL FAMILIAR-CUIDADOR PRINCIPAL</div>
+  <table><tr><th>Conoce el diagnóstico</th><th>Conoce el pronóstico</th><th>Decisiones anticipadas</th><th>Testamento vital</th><th>Familiar/cuidador conoce dx y pronóstico</th></tr><tr><td>${sn(d.conoce_dx)}</td><td>${sn(d.conoce_pronostico)}</td><td>${sn(d.decisiones_anticipadas)}</td><td>${sn(d.testamento_vital)}</td><td>${sn(d.familiar_conoce)}</td></tr></table>
+  <div class="ph">7a. Observaciones</div><div class="txt">${h(d.obs_conocimiento)}</div>
+  <div class="foot"><span>MSP-DNEAIS/HCU-form. 058/11-2014</span><span>CUIDADOS PALIATIVOS (1)</span></div></div>
+  <div class="pf">
+  <div class="ph">8. EXAMEN FÍSICO</div><div class="txt" style="min-height:110px">${sv?`<b>${sv}</b>\n`:''}${h(d.examen_fisico)}</div>
+  <table><tr><td style="width:62%;padding:0;border:0;vertical-align:top">
+    <div class="ph">9. REGISTRO DE INTENSIDAD DE SÍNTOMAS DE EDMONTON (ESAS) ADAPTADO</div>
+    <table><tr><th>SÍNTOMAS</th>${esas.map(e=>`<th>${fmtF(e.fecha).slice(0,5)}</th>`).join('')}${'<th></th>'.repeat(Math.max(0,8-esas.length))}</tr>${ESAS_SINT.map(([k,l])=>`<tr><td>${l}</td>${esas.map(e=>`<td>${h(e.valores[k])}</td>`).join('')}${'<td></td>'.repeat(Math.max(0,8-esas.length))}</tr>`).join('')}</table>
+  </td><td style="padding:0;border:0;vertical-align:top">
+    <div class="ph">10. SISTEMA DE VALORACIÓN POR COMPONENTES</div>
+    <table><tr><th>COMPONENTES</th>${fechasEsc.map(f=>`<th>${fmtF(f).slice(0,5)}</th>`).join('')}${'<th></th>'.repeat(Math.max(0,4-fechasEsc.length))}</tr>${Object.entries(ESC_NOMBRE).map(([t,l])=>`<tr><td>${l}</td>${fechasEsc.map(f=>{const e=esc.find(z=>z.tipo===t&&z.fecha===f);return `<td>${e?(t==='KPS_PPS'?h((e.detalle?.kps||'')+'/'+(e.detalle?.pps||'')):t==='NEC_ESPIRITUAL'?h(e.interpretacion):h(e.puntaje)):''}</td>`}).join('')}${'<td></td>'.repeat(Math.max(0,4-fechasEsc.length))}</tr>`).join('')}</table>
+    <div class="ph">10a. Observaciones</div><div class="txt">${h(d.obs_componentes)}</div>
+  </td></tr></table>
+  <table><tr><th class="ph">11. DIAGNÓSTICOS POST EVALUACIÓN CP</th><th>CIE 10</th><th>DEF</th><th>PRES</th><th>DIAGNÓSTICOS POST EVALUACIÓN CP</th><th>CIE 10</th><th>DEF</th><th>PRES</th></tr>${dx(d.dx_post)}</table>
+  <div class="ph">12. EGRESO/REFERENCIA</div>
+  <table><tr><td>Fecha: ${fmtF(d.egreso_fecha)}</td><td>A establecimiento: ${X(d.egreso_tipo==='A establecimiento')} ${h(d.egreso_establecimiento)}<br>Al domicilio: ${X(d.egreso_tipo==='Al domicilio')}</td><td>Fallecimiento<br>Fecha: ${fmtF(d.fallec_fecha)}</td><td>Lugar de fallecimiento:</td>${LUGAR_FALLEC.map(o=>`<td style="text-align:center">${o}<br>[${X(d.fallec_lugar===o)}]</td>`).join('')}</tr></table>
+  <div class="ph">13. TRATAMIENTO (Incluye farmacológico y no farmacológico)</div><div class="txt" style="min-height:90px">${h(d.tratamiento)}\n\nPrescribe morfina: [${X(d.prescribe_morfina)}]     Prescribe otro opioide potente: [${X(d.prescribe_otro_opioide)}]     Ya recibía opioide potente: [${X(d.ya_recibia_opioide)}]</div>
+  <div class="ph">14. FUENTE DE INFORMACIÓN</div><div class="txt">${h(d.fuente)}</div>
+  <div class="ph">15. DATOS DEL PROFESIONAL EN SALUD</div>
+  <table><tr><th>Fecha</th><th>Hora</th><th>Nombres y Apellidos del Profesional</th><th>Código MSP</th><th>Firma y sello</th></tr><tr style="height:50px"><td>${prof.fecha_firma?fmtF(prof.fecha_firma):''}</td><td>${prof.fecha_firma?fmtH(prof.fecha_firma):''}</td><td>${h(prof.nombres)}</td><td>${h(prof.codigo_msp)}</td><td style="font-size:8px;vertical-align:bottom">${x.firmada?'Registro cerrado en el sistema':''}</td></tr></table>
+  <div class="foot"><span>MSP-DNEAIS/HCU-form. 058/11-2014</span><span>CUIDADOS PALIATIVOS (2)</span></div></div>`;
+}
+async function imprimir058(id){const x=await API.get('historias_058',id);imprimir(await html058(x));}
+
+/* ===================== Consentimiento LOPDP ===================== */
+function imprimirConsentimiento(){
+  const p=PAC, pr=PERFIL;
+  imprimir(`<div class="pf" style="font-size:11px;line-height:1.45">
+  <h3 style="text-align:center">CONSENTIMIENTO INFORMADO PARA EL TRATAMIENTO DE DATOS PERSONALES Y DATOS DE SALUD</h3>
+  <p style="text-align:center">Ley Orgánica de Protección de Datos Personales (R.O. Supl. 459, 26-05-2021) y su Reglamento General · Versión ${VERSION_CONSENTIMIENTO}</p>
+  <p><b>Responsable del tratamiento:</b> ${h(pr.nombres)||'________________'}, Código MSP ${h(pr.codigo_msp)||'______'}, ${h(pr.establecimiento)||'________________'}. Contacto: ${h(pr.telefono)||'________________'}.</p>
+  <p><b>Titular:</b> ${h(p.nombres)} ${h(p.apellidos)}, C.I./Pasaporte ${h(p.cedula)||'__________'}.</p>
+  <p><b>1. Datos que se tratarán:</b> datos de identificación y contacto; datos de su cuidador/a; y <b>datos relativos a la salud</b> (categoría especial de datos), incluidos diagnósticos, tratamientos, escalas de valoración y evolución clínica.</p>
+  <p><b>2. Finalidades:</b> (a) brindar atención de cuidados paliativos y elaborar y custodiar su historia clínica conforme a la normativa del Ministerio de Salud Pública; (b) gestionar sus citas; (c) cumplir obligaciones legales y de reporte a la Autoridad Sanitaria cuando corresponda. Sus datos no se usarán para publicidad ni se venderán.</p>
+  <p><b>3. Confidencialidad y seguridad:</b> la información está sujeta al secreto profesional. Se almacena en una base de datos en la nube con cifrado, acceso únicamente mediante usuario y contraseña del profesional responsable, reglas de acceso por usuario y registro de auditoría de cada consulta y modificación.</p>
+  <p><b>4. Encargados y transferencia internacional:</b> el almacenamiento lo provee Supabase Inc. (servidores ubicados en ________________). Esto implica una transferencia internacional de datos, que usted autoriza con este documento. Si autoriza recordatorios por WhatsApp (Meta Platforms), únicamente se enviará su nombre, fecha y hora de la cita, <b>sin ninguna información clínica</b>.</p>
+  <p><b>5. Conservación:</b> la historia clínica se conservará durante el plazo que exige la normativa del MSP; por ello, el derecho de eliminación sobre la historia clínica puede estar limitado por esa obligación legal.</p>
+  <p><b>6. Sus derechos:</b> información, acceso, rectificación y actualización, eliminación, oposición, portabilidad, suspensión del tratamiento y a no ser objeto de decisiones automatizadas. Puede ejercerlos gratuitamente ante el responsable por los medios de contacto indicados, y presentar reclamos ante la Superintendencia de Protección de Datos Personales. Puede revocar este consentimiento en cualquier momento, sin efecto retroactivo.</p>
+  <p><b>Autorizaciones:</b></p>
+  <p>[&nbsp;&nbsp;] SÍ &nbsp; [&nbsp;&nbsp;] NO — Autorizo el tratamiento de mis datos personales y de salud para las finalidades descritas.</p>
+  <p>[&nbsp;&nbsp;] SÍ &nbsp; [&nbsp;&nbsp;] NO — Autorizo recibir recordatorios de citas por WhatsApp al número ${h(p.whatsapp)||'________________'}.</p>
+  <br><table style="width:100%"><tr><td style="border:0;width:50%">______________________________<br>Firma del titular o representante<br>Nombre: ____________________<br>C.I.: ____________ Relación: ____________</td><td style="border:0">______________________________<br>Profesional responsable<br>${h(pr.nombres)}<br>Código MSP: ${h(pr.codigo_msp)}</td></tr></table>
+  <p>Lugar y fecha: ______________________</p></div>`);
+}
+
+/* ===================== Perfil y auditoría ===================== */
+function viewPerfil(){
+  const p=PERFIL||{};
+  shell(`<h1>Mi perfil profesional</h1><div class="card" id="fperf">
+  <div class="row"><div><label>Nombres y apellidos del profesional</label><input name="nombres" value="${h(p.nombres)}"></div><div><label>Código MSP</label><input name="codigo_msp" value="${h(p.codigo_msp)}"></div><div><label>Especialidad</label><input name="especialidad" value="${h(p.especialidad)}"></div></div><p></p>
+  <div class="row"><div><label>Institución del sistema</label><input name="institucion" value="${h(p.institucion)}"></div><div><label>Establecimiento de salud</label><input name="establecimiento" value="${h(p.establecimiento)}"></div><div><label>Teléfono / correo de contacto (para el consentimiento)</label><input name="telefono" value="${h(p.telefono)}"></div></div><p></p>
+  <label>Plantilla del mensaje de WhatsApp — variables: {paciente} {profesional} {fecha} {hora} {tipo}</label><textarea name="plantilla_whatsapp">${h(p.plantilla_whatsapp)}</textarea>
+  <p class="muted">No incluya diagnósticos ni datos clínicos en el mensaje (minimización de datos).</p>
+  <button class="btn" onclick="guardarPerfil()">Guardar</button></div>`);
+}
+async function guardarPerfil(){const r=await safe(()=>API.upsertPerfil(formData($('#fperf'))));if(r){PERFIL=r;toast('Perfil guardado');}}
+async function viewAuditoria(){
+  let rows=[];
+  if(DEMO)rows=[...MEM.auditoria].reverse().slice(0,200);
+  else{const {data,error}=await sb.from('auditoria').select('id,fecha,tabla,registro_id,accion').order('fecha',{ascending:false}).limit(200);if(error)toast(error.message);rows=data||[];}
+  shell(`<h1>Bitácora de auditoría</h1><div class="card"><p class="muted">Registro automático e inalterable de cada creación y modificación de datos (últimos 200). Nadie puede editar ni borrar esta bitácora desde la aplicación.</p>
+  <table><tr><th>Fecha</th><th>Hora</th><th>Tabla</th><th>Acción</th><th>Registro</th></tr>${rows.map(r=>`<tr><td>${fmtF(r.fecha)}</td><td>${fmtH(r.fecha)}</td><td>${h(r.tabla)}</td><td>${h(r.accion)}</td><td class="muted">${h(String(r.registro_id).slice(0,8))}</td></tr>`).join('')}</table></div>`);
+}
+
+/* ===================== Modo demo ===================== */
+function startDemo(){
+  DEMO=true;USER={id:'demo-user',email:'demo@ejemplo.ec'};
+  MEM.profesionales.push({id:USER.id,nombres:'Dra. Ana Demo Ejemplo',codigo_msp:'0000000',especialidad:'Cuidados Paliativos',institucion:'MSP',establecimiento:'Consultorio de Cuidados Paliativos (demo)',telefono:'02-000-0000',plantilla_whatsapp:'Hola {paciente}, le saluda el consultorio de {profesional}. Le recordamos su cita de cuidados paliativos el {fecha} a las {hora} ({tipo}). Por favor responda SI para confirmar o NO si necesita reprogramar. Gracias.'});
+  const pid=uid(), pid2=uid();
+  MEM.pacientes.push({id:pid,profesional_id:USER.id,num_hc:'000123',nombres:'Rosa María',apellidos:'Ficticia Prueba',cedula:'0000000001',fecha_nacimiento:'1948-05-14',sexo:'M',residencia:'Quito',direccion:'Calle Ejemplo y Demo',telefonos:'02-111-1111',whatsapp:'0990000001',cuidador_parentesco:'Hijo/a',cuidador_nombre:'Luis Ficticio',cuidador_telefonos:'0990000002',consentimiento_otorgado:true,consentimiento_whatsapp:true,consentimiento_fecha:hoy(),consentimiento_firmante:'La titular',created_at:new Date().toISOString()});
+  MEM.pacientes.push({id:pid2,profesional_id:USER.id,num_hc:'000124',nombres:'Jorge',apellidos:'Ejemplo Inventado',cedula:'0000000002',fecha_nacimiento:'1955-11-02',sexo:'H',residencia:'Cuenca',whatsapp:'',consentimiento_otorgado:false,consentimiento_whatsapp:false,created_at:new Date().toISOString()});
+  const d1=new Date();d1.setDate(d1.getDate()+1);d1.setHours(10,0,0,0);const d2=new Date();d2.setDate(d2.getDate()+3);d2.setHours(15,30,0,0);
+  MEM.citas.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha_hora:d1.toISOString(),tipo:'Visita domiciliaria',estado:'Programada'});
+  MEM.citas.push({id:uid(),profesional_id:USER.id,paciente_id:pid2,fecha_hora:d2.toISOString(),tipo:'Consulta',estado:'Programada'});
+  const f=n=>{const d=new Date();d.setDate(d.getDate()-n);return d.toISOString().slice(0,10)};
+  MEM.esas.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha:f(14),valores:{dolor:8,cansancio:7,nausea:3,depresion:5,ansiedad:6,somnolencia:4,hiporexia:6,disnea:2,sueno:7,estrenimiento:6},total:54});
+  MEM.esas.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha:f(0),valores:{dolor:3,cansancio:5,nausea:1,depresion:3,ansiedad:3,somnolencia:4,hiporexia:5,disnea:2,sueno:3,estrenimiento:2},total:31});
+  MEM.escalas.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha:f(14),tipo:'KPS_PPS',puntaje:50,interpretacion:'KPS 50% · PPS 50%',detalle:{kps:'50',pps:'50'}});
+  MEM.escalas.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha:f(14),tipo:'BARTHEL',puntaje:45,interpretacion:'Dependiente moderado',detalle:{}});
+  MEM.historias_058.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha_atencion:f(14),firmada:false,datos:{institucion:'MSP',establecimiento:'Consultorio de Cuidados Paliativos (demo)',servicio:'Cuidados Paliativos',referido_de:'Oncología',dx_ingreso:[{desc:'Tumor maligno de mama (caso ficticio)',cie:'C50.9',tipo:'DEF'}],patologia:'ONCOLÓGICA',motivo:'Dolor no controlado (caso ficticio de demostración).',conoce_dx:'SI',conoce_pronostico:'NO',familiar_conoce:'SI',tratamiento:'Ejemplo de plan terapéutico ficticio.'}});
+  afterLogin();
+}
+start();
+</script>
+</body>
+</html>
