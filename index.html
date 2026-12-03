@@ -877,6 +877,9 @@ async function genRecom(manual){const ta=$('#frec [name=no_farm]');if(!ta)return
   if(manual&&ta.value.trim()&&ta.dataset.auto!=='1'&&!(await ask('Se reemplazará el texto actual de recomendaciones no farmacológicas. ¿Continuar?')))return;
   ta.value=[bloqueRecom('general'),...cl.map(k=>bloqueRecom(k,nombresClase(k)))].join('\n\n');ta.dataset.auto='1';if(manual&&!cl.length)toast('No hay opioides, benzodiacepinas ni neurolépticos: se insertaron las recomendaciones generales');}
 function insRecom(k){const ta=$('#frec [name=no_farm]');if(ta.value.includes(RECOM_NF[k].t))return toast('Esa plantilla ya está incluida');ta.value=(ta.value.trim()?ta.value.trim()+'\n\n':'')+bloqueRecom(k,k==='general'?'':nombresClase(k));ta.dataset.auto='';}
+function celProf(){const t=PERFIL?.telefono||'';const m=t.match(/(\+?593\s?9\d{8}|09\d{8})/);return m?m[1].replace(/\s/g,''):(t.split('·')[0]||'').trim();}
+function controlDef(){const d=new Date();d.setDate(d.getDate()+3);const f=d.toLocaleDateString('es-EC',{weekday:'long',day:'2-digit',month:'2-digit',year:'numeric'});
+  return `Control telefónico a las 72 horas de esta consulta (${f}) para agendar la próxima consulta. Si el control se realiza dentro de la semana de esta atención y en el consultorio, es un control sin costo (no remunerado); si se realiza a domicilio, se registra como consulta subsecuente.`;}
 const ALARMA_DEF='Acuda a emergencia o comuníquese de inmediato si presenta: dolor que no cede con la dosis de rescate, dificultad para respirar que aumenta, somnolencia excesiva o dificultad para despertar, confusión o agitación nueva, vómitos persistentes, sangrado, fiebre, o falta de deposiciones por más de 3 días.';
 function enLetras(n){n=Math.floor(+n);if(!(n>=0))return '';if(n===0)return 'cero';
  const U=['','uno','dos','tres','cuatro','cinco','seis','siete','ocho','nueve','diez','once','doce','trece','catorce','quince','dieciséis','diecisiete','dieciocho','diecinueve','veinte','veintiuno','veintidós','veintitrés','veinticuatro','veinticinco','veintiséis','veintisiete','veintiocho','veintinueve'];
@@ -1014,7 +1017,8 @@ async function formReceta(){
   <label>Signos de alarma</label><textarea name="alarma">${h(prev?.contenido?.alarma||ALARMA_DEF)}</textarea><p></p>
   <div class="flex space" style="align-items:flex-end;flex-wrap:wrap;gap:8px"><label style="margin:0">Recomendaciones no farmacológicas *</label><div class="flex" style="gap:6px;flex-wrap:wrap"><button type="button" class="btn sec sm" onclick="genRecom(true)">Generar según los medicamentos</button><select onchange="if(this.value){insRecom(this.value);this.value=''}" style="width:auto"><option value="">+ Insertar plantilla…</option><option value="general">General de cuidados paliativos</option><option value="opioide">Opioides</option><option value="benzo">Benzodiacepinas</option><option value="neurolep">Neurolépticos</option></select></div></div>
   <textarea name="no_farm" rows="8" oninput="this.dataset.auto=''"></textarea><p class="muted" style="font-size:12px;margin:4px 0 12px">Se generan solas al elegir opioides, benzodiacepinas o neurolépticos. Revíselas y ajústelas a cada paciente.</p>
-  <div class="row"><div><label>Teléfono de contacto permanente del prescriptor *</label><input name="tel_prof" value="${h(prev?.contenido?.tel_prof||PERFIL.telefono||'')}"></div><div><label>Próximo control</label><input name="control" placeholder="Ej. 10/12/2026 · visita domiciliaria"></div></div><p></p>
+  <div class="row"><div><label>Teléfono de contacto permanente del prescriptor *</label><input name="tel_prof" value="${h(celProf())}"></div></div><p></p>
+  <label>Próximo control</label><textarea name="control" rows="3">${h(controlDef())}</textarea><p></p>
   <div class="flex"><button class="btn" onclick="guardarReceta()">Guardar e imprimir</button><button class="btn sec" onclick="$('#ordForm').innerHTML=''">Cancelar</button></div></div>`;
   $('#ordForm').scrollIntoView({behavior:'smooth'});
 }
