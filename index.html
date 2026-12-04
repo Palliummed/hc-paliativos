@@ -326,7 +326,7 @@ async function viewPacientes(q=''){
 }
 function camposPaciente(p={}){
   return `<div class="sec-h">1. DATOS DEL USUARIO/USUARIA</div>
-  <div class="row"><div><label>Nº Historia clínica</label><input name="num_hc" value="${h(p.num_hc)}"></div><div><label>Nombres *</label><input name="nombres" value="${h(p.nombres)}" required></div><div><label>Apellidos *</label><input name="apellidos" value="${h(p.apellidos)}" required></div><div><label>Cédula / Pasaporte</label><input name="cedula" value="${h(p.cedula)}"></div></div><p></p>
+  <div class="row"><div><label>Apellidos * (paterno y materno)</label><input name="apellidos" value="${h(p.apellidos)}" required oninput="actHC()"></div><div><label>Nombres * (primero y segundo)</label><input name="nombres" value="${h(p.nombres)}" required oninput="actHC()"></div><div><label>Cédula / Pasaporte *</label><input name="cedula" value="${h(p.cedula)}" oninput="actHC()"></div><div><label>Nº Historia clínica (automático)</label><div class="flex" style="gap:6px"><input name="num_hc" value="${h(p.num_hc)}" readonly data-fijo="${p.id&&p.num_hc?'1':''}" style="background:#f3f1f8;font-weight:600;letter-spacing:1px">${p.id&&p.num_hc?`<button type="button" class="btn sec sm" title="Recalcular con los datos actuales" onclick="recalcHC()">↻</button>`:''}</div><small class="muted">Iniciales de los 2 apellidos y los 2 nombres + últimos 5 dígitos de la cédula</small></div></div><p></p>
   <div class="row"><div><label>Fecha de nacimiento</label><input type="date" name="fecha_nacimiento" value="${h(p.fecha_nacimiento)}"></div><div><label>Sexo</label><select name="sexo"><option value=""></option><option value="H" ${p.sexo==='H'?'selected':''}>1. Hombre</option><option value="M" ${p.sexo==='M'?'selected':''}>2. Mujer</option></select></div><div><label>Lugar de residencia habitual</label><input name="residencia" value="${h(p.residencia)}"></div></div><p></p>
   <div class="row"><div style="flex:2"><label>Dirección</label><input name="direccion" value="${h(p.direccion)}"></div><div><label>Teléfonos</label><input name="telefonos" value="${h(p.telefonos)}"></div><div><label>WhatsApp para citas (ej. 0991234567)</label><input name="whatsapp" value="${h(p.whatsapp)}"></div></div>
   <div class="sec-h">2. CUIDADOR/A PRINCIPAL</div>
@@ -341,9 +341,17 @@ function formPaciente(){
   shell(`<h1>Nuevo paciente</h1><div class="card" id="fp">${camposPaciente()}<p></p><div class="flex"><button class="btn" onclick="guardarPaciente()">Guardar</button><button class="btn sec" onclick="go('pacientes')">Cancelar</button></div></div>`);
 }
 function limpiarPac(d){d.consentimiento_fecha=d.consentimiento_fecha||null;d.fecha_nacimiento=d.fecha_nacimiento||null;d.sexo=d.sexo||null;if(d.consentimiento_otorgado)d.consentimiento_version=VERSION_CONSENTIMIENTO;return d;}
+const PARTICULAS=new Set(['DE','DEL','LA','LAS','LOS','Y','DA','DI','VAN','VON','MC']);
+function iniciales(t){return (t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toUpperCase().replace(/[^A-ZÑ ]/g,' ').split(/\s+/).filter(w=>w&&!PARTICULAS.has(w)).slice(0,2).map(w=>w[0]).join('').padEnd(2,'X');}
+function hcCodigo(apellidos,nombres,cedula){const c=(cedula||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(!c||!(apellidos||'').trim()||!(nombres||'').trim())return '';return iniciales(apellidos)+iniciales(nombres)+c.slice(-5).padStart(5,'0');}
+async function recalcHC(){if(await ask('¿Recalcular el Nº de historia clínica con los datos actuales? Los documentos ya impresos conservan el número anterior.')){$('#fp [name=num_hc]').dataset.fijo='';actHC();toast('Se aplicará al guardar los cambios');}}
+function actHC(){const f=$('#fp');if(!f)return;const i=f.querySelector('[name=num_hc]');if(i.dataset.fijo==='1')return;i.value=hcCodigo(f.querySelector('[name=apellidos]').value,f.querySelector('[name=nombres]').value,f.querySelector('[name=cedula]').value);}
+async function hcUnico(cod,id){const l=await API.list('pacientes',{},'created_at',true);const usados=new Set(l.filter(p=>p.id!==id).map(p=>p.num_hc));if(!usados.has(cod))return cod;let n=2;while(usados.has(`${cod}-${n}`))n++;return `${cod}-${n}`;}
 async function guardarPaciente(id){
   const d=limpiarPac(formData($('#fp')));
   if(!d.nombres||!d.apellidos)return toast('Nombres y apellidos son obligatorios');
+  const fijo=$('#fp [name=num_hc]').dataset.fijo==='1';
+  if(!fijo){if(!d.cedula)return toast('Ingrese la cédula o pasaporte: se usa para generar el Nº de historia clínica');d.num_hc=await hcUnico(hcCodigo(d.apellidos,d.nombres,d.cedula),id);}
   const r=await safe(()=>id?API.update('pacientes',id,d):API.insert('pacientes',d));
   if(r){toast('Paciente guardado');PAC=r;VIEW='paciente';viewPaciente();}
 }
@@ -1252,8 +1260,8 @@ function startDemo(){
   DEMO=true;USER={id:'demo-user',email:'demo@ejemplo.ec'};
   MEM.profesionales.push({id:USER.id,nombres:'Dra. Ana Demo Ejemplo',codigo_msp:'0000000',especialidad:'Cuidados Paliativos',institucion:'MSP',establecimiento:'Consultorio de Cuidados Paliativos (demo)',telefono:'02-000-0000',plantilla_whatsapp:'Hola {paciente}, le saluda el consultorio de {profesional}. Le recordamos su cita de cuidados paliativos el {fecha} a las {hora} ({tipo}). Por favor responda SI para confirmar o NO si necesita reprogramar. Gracias.'});
   const pid=uid(), pid2=uid();
-  MEM.pacientes.push({id:pid,profesional_id:USER.id,num_hc:'000123',nombres:'Rosa María',apellidos:'Ficticia Prueba',cedula:'0000000001',fecha_nacimiento:'1948-05-14',sexo:'M',residencia:'Quito',direccion:'Calle Ejemplo y Demo',telefonos:'02-111-1111',whatsapp:'0990000001',cuidador_parentesco:'Hijo/a',cuidador_nombre:'Luis Ficticio',cuidador_telefonos:'0990000002',consentimiento_otorgado:true,consentimiento_whatsapp:true,consentimiento_fecha:hoy(),consentimiento_firmante:'La titular',created_at:new Date().toISOString()});
-  MEM.pacientes.push({id:pid2,profesional_id:USER.id,num_hc:'000124',nombres:'Jorge',apellidos:'Ejemplo Inventado',cedula:'0000000002',fecha_nacimiento:'1955-11-02',sexo:'H',residencia:'Cuenca',whatsapp:'',consentimiento_otorgado:false,consentimiento_whatsapp:false,created_at:new Date().toISOString()});
+  MEM.pacientes.push({id:pid,profesional_id:USER.id,num_hc:'FPRM00001',nombres:'Rosa María',apellidos:'Ficticia Prueba',cedula:'0000000001',fecha_nacimiento:'1948-05-14',sexo:'M',residencia:'Quito',direccion:'Calle Ejemplo y Demo',telefonos:'02-111-1111',whatsapp:'0990000001',cuidador_parentesco:'Hijo/a',cuidador_nombre:'Luis Ficticio',cuidador_telefonos:'0990000002',consentimiento_otorgado:true,consentimiento_whatsapp:true,consentimiento_fecha:hoy(),consentimiento_firmante:'La titular',created_at:new Date().toISOString()});
+  MEM.pacientes.push({id:pid2,profesional_id:USER.id,num_hc:'EIJX00002',nombres:'Jorge',apellidos:'Ejemplo Inventado',cedula:'0000000002',fecha_nacimiento:'1955-11-02',sexo:'H',residencia:'Cuenca',whatsapp:'',consentimiento_otorgado:false,consentimiento_whatsapp:false,created_at:new Date().toISOString()});
   const d1=new Date();d1.setDate(d1.getDate()+1);d1.setHours(10,0,0,0);const d2=new Date();d2.setDate(d2.getDate()+3);d2.setHours(15,30,0,0);
   MEM.citas.push({id:uid(),profesional_id:USER.id,paciente_id:pid,fecha_hora:d1.toISOString(),tipo:'Visita domiciliaria',estado:'Programada'});
   MEM.citas.push({id:uid(),profesional_id:USER.id,paciente_id:pid2,fecha_hora:d2.toISOString(),tipo:'Consulta',estado:'Programada'});
